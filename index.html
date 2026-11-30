@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yehor Romanov – Портфолио</title>
@@ -8,7 +9,7 @@
 </head>
 <body class="bg-gray-900 text-gray-100 antialiased">
   <!-- HERO -->
-  <section class="py-20 bg-gray-800" id="hero">
+  <section class="py-20 bg-gray-800" id="hero" data-aos="fade-up">
     <div class="max-w-4xl mx-auto text-center px-4">
       <h1 class="text-4xl md:text-5xl font-bold mb-4">Yehor Romanov</h1>
       <p class="text-lg text-gray-300 mb-6">делаю сайты и приложения</p>
@@ -83,5 +84,12 @@
   <footer class="bg-gray-900 text-gray-600 py-4 text-center text-sm">
     © 2026 Yehor Romanov. Все права защищены.
   </footer>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 800,
+    once: true
+  });
+</script>
 </body>
 </html>
