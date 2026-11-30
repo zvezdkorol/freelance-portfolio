@@ -1,101 +1,272 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Yehor Romanov – Портфолио</title>
+  <title>WEB TACTICS – Portfolio</title>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config – extend with custom colors
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgDark: "#050508",
+            cardBg: "#0D0D14",
+            accentLav: "#B89CFF",
+            textGray: "#8A8A99",
+          },
+          fontFamily: {
+            display: ["'Unbounded'", "sans-serif"],
+            body: ["'Inter'", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
 </head>
-<body class="bg-gray-900 text-gray-100 antialiased">
+<body class="bg-[#050508] text-[#8A8A99] font-body antialiased">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-10 bg-transparent backdrop-blur-sm py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-4">
+      <div class="text-2xl font-display text-white tracking-wider">WEB TACTICS</div>
+      <nav class="text-sm uppercase tracking-widest text-[#B89CFF]">
+        <a href="#story" class="mr-6 hover:opacity-80">Our Story</a>
+        <a href="#values" class="mr-6 hover:opacity-80">What drives us</a>
+        <a href="#founder" class="mr-6 hover:opacity-80">Founder</a>
+        <a href="#contact" class="hover:opacity-80">Contact</a>
+      </nav>
+    </div>
+  </header>
+
   <!-- HERO -->
-  <section class="py-20 bg-gradient-to-r from-gray-800 via-gray-900 to-black" id="hero" data-aos="fade-down">
-    <div class="max-w-4xl mx-auto text-center px-4">
-      <h1 class="text-4xl md:text-5xl font-bold mb-4">Yehor Romanov</h1>
-      <p class="text-lg text-gray-300 mb-6">делаю сайты и приложения</p>
-      <a href="#contact" class="inline-block bg-emerald-600 text-white py-2 px-6 rounded hover:bg-emerald-500 transition">Связаться</a>
+  <section class="py-24 bg-gradient-to-b from-gray-800 via-gray-900 to-gray-900" id="hero">
+    <div class="max-w-5xl mx-auto px-4 text-left">
+      <p class="text-sm text-[#8A8A99] mb-2" data-aos="fade-up">Home / About</p>
+      <h1 class="text-5xl md:text-6xl font-display font-bold text-white" data-aos="fade-up">THE TEAM BEHIND</h1>
+      <h2 class="text-5xl md:text-6xl font-display font-bold text-[#B89CFF] mt-2" data-aos="fade-up" data-aos-delay="200">THE VISION</h2>
+      <p class="mt-6 text-lg text-[#8A8A99] max-w-2xl" data-aos="fade-up" data-aos-delay="400">Мы создаём инновационные решения, соединяя креативность и технологию, чтобы воплотить самые смелые идеи в реальность.</p>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="py-16" id="about" data-aos="fade-right">
-    <div class="max-w-4xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-center">
+  <!-- OUR STORY -->
+  <section class="py-20" id="story">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
       <div>
-        <h2 class="text-3xl font-semibold mb-4 text-gray-100">Обо мне</h2>
-        <p class="text-gray-300 mb-4">Я – веб‑разработчик, специализируюсь на создании современных сайтов и мобильных приложений. За последние годы реализовал несколько проектов, от лендингов до полноценных SaaS‑приложений.</p>
-        <p class="text-gray-300">Мои ключевые компетенции: React, Next.js, Node.js, React‑Native, TypeScript, Tailwind CSS.</p>
+        <span class="inline-block bg-[#B89CFF] text-xs uppercase tracking-widest text-gray-900 px-3 py-1 rounded mb-4" data-aos="fade-right">OUR STORY</span>
+        <h2 class="text-3xl font-display font-bold text-white mb-6" data-aos="fade-right">BUILT IN DUBAI, SERVING THE WORLD</h2>
+        <p class="mb-4" data-aos="fade-right" data-aos-delay="100">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla accumsan, metus ultrices eleifend gravida.</p>
+        <p class="mb-4" data-aos="fade-right" data-aos-delay="200">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+        <p data-aos="fade-right" data-aos-delay="300">Quisque velit nisi, pretium ut lacinia in, elementum id enim.</p>
       </div>
-      <div class="flex justify-center">
-        <img src="https://via.placeholder.com/300x300?text=Фото" alt="Фото" class="rounded-full w-72 h-72 object-cover shadow-lg border-4 border-emerald-600" data-aos="zoom-in">
+      <div class="flex justify-center" data-aos="zoom-in">
+        <div class="w-48 h-48 bg-[#B89CFF] rounded-full flex items-center justify-center filter blur-sm" style="background-color:#B89CFF;">
+          <span class="text-4xl font-display text-white">W</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- PROJECTS -->
-  <section class="py-16 bg-gray-800" id="projects" data-aos="zoom-in">
+  <!-- VALUES -->
+  <section class="py-20" id="values">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl font-display font-bold text-white text-center mb-12" data-aos="fade-up">What drives us</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-6" data-aos="fade-up" data-aos-delay="0">
+          <p class="text-xs text-[#B89CFF] font-mono mb-2">01 //</p>
+          <h3 class="text-xl font-display uppercase text-white mb-2">Strategic Precision</h3>
+          <p class="text-sm text-[#8A8A99]">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-6" data-aos="fade-up" data-aos-delay="100">
+          <p class="text-xs text-[#B89CFF] font-mono mb-2">02 //</p>
+          <h3 class="text-xl font-display uppercase text-white mb-2">Relentless Quality</h3>
+          <p class="text-sm text-[#8A8A99]">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-6" data-aos="fade-up" data-aos-delay="200">
+          <p class="text-xs text-[#B89CFF] font-mono mb-2">03 //</p>
+          <h3 class="text-xl font-display uppercase text-white mb-2">True Partnership</h3>
+          <p class="text-sm text-[#8A8A99]">Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
+        </div>
+        <!-- Card 4 -->
+        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-6" data-aos="fade-up" data-aos-delay="300">
+          <p class="text-xs text-[#B89CFF] font-mono mb-2">04 //</p>
+          <h3 class="text-xl font-display uppercase text-white mb-2">Innovation First</h3>
+          <p class="text-sm text-[#8A8A99]">Duis aute irure dolor in reprehenderit in voluptate velit.</p>
+        </div>
+        <!-- Card 5 -->
+        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-6" data-aos="fade-up" data-aos-delay="400">
+          <p class="text-xs text-[#B89CFF] font-mono mb-2">05 //</p>
+          <h3 class="text-xl font-display uppercase text-white mb-2">Transparent Process</h3>
+          <p class="text-sm text-[#8A8A99]">Excepteur sint occaecat cupidatat non proident.</p>
+        </div>
+        <!-- Card 6 -->
+        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-6" data-aos="fade-up" data-aos-delay="500">
+          <p class="text-xs text-[#B89CFF] font-mono mb-2">06 //</p>
+          <h3 class="text-xl font-display uppercase text-white mb-2">Results Obsessed</h3>
+          <p class="text-sm text-[#8A8A99]">Sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section class="py-20" id="founder">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+      <div data-aos="fade-right">
+        <img src="https://via.placeholder.com/400x500?text=Founder" alt="Founder" class="rounded-lg border border-[#B89CFF]" />
+      </div>
+      <div data-aos="fade-left">
+        <span class="inline-block text-xs uppercase tracking-widest text-[#B89CFF] mb-2">// Founder & Creative Director</span>
+        <h2 class="text-3xl font-display font-bold text-white mb-4">BASHAR AL MOKDAD</h2>
+        <p class="mb-6">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.</p>
+        <div class="grid grid-cols-3 gap-4 text-center">
+          <div>
+            <p class="text-2xl font-display text-white">320+</p>
+            <p class="text-xs text-[#8A8A99]">Projects</p>
+          </div>
+          <div>
+            <p class="text-2xl font-display text-white">10+</p>
+            <p class="text-xs text-[#8A8A99]">Awards</p>
+          </div>
+          <div>
+            <p class="text-2xl font-display text-white">5+</p>
+            <p class="text-xs text-[#8A8A99]">Years</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MILESTONES (Vertical Timeline) -->
+  <section class="py-20" id="milestones">
     <div class="max-w-4xl mx-auto px-4">
-      <h2 class="text-3xl font-semibold text-center mb-8 text-gray-100">Проекты</h2>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="border border-gray-700 rounded-lg p-4 hover:shadow-2xl transform hover:scale-105 transition" data-aos="zoom-in"> data-aos="fade-up">
-          <h3 class="font-medium mb-2 text-gray-200">Проект 1</h3>
-          <p class="text-sm text-gray-400 mb-2">React, Tailwind, Vercel</p>
-          <a href="#" class="text-emerald-400 hover:underline text-sm">Демо</a>
+      <h2 class="text-3xl font-display font-bold text-white text-center mb-12" data-aos="fade-up">Milestones</h2>
+      <div class="relative space-y-12">
+        <!-- Line -->
+        <div class="absolute left-1/2 top-0 w-0.5 h-full bg-[#8A8A99]/30 transform -translate-x-1/2"></div>
+        <!-- Item 1 left -->
+        <div class="flex md:justify-end items-center w-full" data-aos="fade-right">
+          <div class="w-1/2 md:pr-8 text-right">
+            <p class="text-[#B89CFF] font-mono mb-1">2020</p>
+            <h3 class="text-xl font-display uppercase text-white mb-2">FOUNDATION</h3>
+            <p class="text-sm text-[#8A8A99]">Company founded in Dubai with a vision to reshape digital experiences.</p>
+          </div>
+          <div class="w-4 h-4 bg-[#B89CFF] rounded-full absolute left-1/2 transform -translate-x-1/2"></div>
         </div>
-        <div class="border border-gray-700 rounded-lg p-4 hover:shadow-2xl transform hover:scale-105 transition" data-aos="zoom-in"> data-aos="fade-up">
-          <h3 class="font-medium mb-2 text-gray-200">Проект 2</h3>
-          <p class="text-sm text-gray-400 mb-2">React‑Native, Expo, Firebase</p>
-          <a href="#" class="text-emerald-400 hover:underline text-sm">Демо</a>
+        <!-- Item 2 right -->
+        <div class="flex md:justify-start items-center w-full" data-aos="fade-left" data-aos-delay="100">
+          <div class="w-4 h-4 bg-[#B89CFF] rounded-full absolute left-1/2 transform -translate-x-1/2"></div>
+          <div class="w-1/2 md:pl-8 text-left">
+            <p class="text-[#B89CFF] font-mono mb-1">2021</p>
+            <h3 class="text-xl font-display uppercase text-white mb-2">FIRST CLIENT</h3>
+            <p class="text-sm text-[#8A8A99]">Delivered a flagship project for a leading e‑commerce brand.</p>
+          </div>
         </div>
-        <div class="border border-gray-700 rounded-lg p-4 hover:shadow-2xl transform hover:scale-105 transition" data-aos="zoom-in"> data-aos="fade-up">
-          <h3 class="font-medium mb-2 text-gray-200">Проект 3</h3>
-          <p class="text-sm text-gray-400 mb-2">Next.js, TypeScript, Netlify</p>
-          <a href="#" class="text-emerald-400 hover:underline text-sm">Демо</a>
+        <!-- Item 3 left -->
+        <div class="flex md:justify-end items-center w-full" data-aos="fade-right" data-aos-delay="200">
+          <div class="w-1/2 md:pr-8 text-right">
+            <p class="text-[#B89CFF] font-mono mb-1">2022</p>
+            <h3 class="text-xl font-display uppercase text-white mb-2">GLOBAL EXPANSION</h3>
+            <p class="text-sm text-[#8A8A99]">Opened offices in London and New York.</p>
+          </div>
+          <div class="w-4 h-4 bg-[#B89CFF] rounded-full absolute left-1/2 transform -translate-x-1/2"></div>
         </div>
+        <!-- Add more items as needed -->
       </div>
     </div>
   </section>
 
-  <!-- SKILLS -->
-  <section class="py-16" id="skills">
-    <div class="max-w-4xl mx-auto px-4 text-center" data-aos="fade-left">
-      <h2 class="text-3xl font-semibold mb-6 text-gray-100">Навыки</h2>
-      <ul class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-left mx-auto max-w-2xl text-gray-300">
-        <li>HTML5 / CSS3</li>
-        <li>JavaScript (ES6+)</li>
-        <li>React / Next.js</li>
-        <li>Node.js / Express</li>
-        <li>React‑Native / Expo</li>
-        <li>TypeScript</li>
-        <li>Git / GitHub</li>
-        <li>CI/CD (GitHub Actions, Netlify)</li>
-        <li>UI/UX basics</li>
-      </ul>
+  <!-- PROJECTS (reuse card style) -->
+  <section class="py-20" id="projects">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl font-display font-bold text-white text-center mb-12" data-aos="fade-up">Projects</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-6 hover:shadow-xl hover:border-[#B89CFF] transition" data-aos="zoom-in">
+          <h3 class="text-lg font-display text-white mb-2">Project Alpha</h3>
+          <p class="text-sm text-[#8A8A99] mb-4">Innovative platform for AI‑driven analytics.</p>
+          <a href="#" class="text-[#B89CFF] hover:underline">Read case study →</a>
+        </div>
+        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-6 hover:shadow-xl hover:border-[#B89CFF] transition" data-aos="zoom-in" data-aos-delay="100">
+          <h3 class="text-lg font-display text-white mb-2">Project Beta</h3>
+          <p class="text-sm text-[#8A8A99] mb-4">E‑commerce solution with seamless checkout.</p>
+          <a href="#" class="text-[#B89CFF] hover:underline">Read case study →</a>
+        </div>
+        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-6 hover:shadow-xl hover:border-[#B89CFF] transition" data-aos="zoom-in" data-aos-delay="200">
+          <h3 class="text-lg font-display text-white mb-2">Project Gamma</h3>
+          <p class="text-sm text-[#8A8A99] mb-4">Mobile app for on‑demand services.</p>
+          <a href="#" class="text-[#B89CFF] hover:underline">Read case study →</a>
+        </div>
+        <!-- Add more cards as needed -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS (grid similar to values) -->
+  <section class="py-20" id="skills">
+    <div class="max-w-5xl mx-auto px-4">
+      <h2 class="text-3xl font-display font-bold text-white text-center mb-12" data-aos="fade-up">Skills</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-4" data-aos="fade-up" data-aos-delay="0">
+          <p class="text-xs text-[#B89CFF] font-mono mb-1">01 //</p>
+          <h3 class="text-lg font-display uppercase text-white mb-1">React</h3>
+          <p class="text-sm text-[#8A8A99]">Component‑based UI library.</p>
+        </div>
+        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-4" data-aos="fade-up" data-aos-delay="100">
+          <p class="text-xs text-[#B89CFF] font-mono mb-1">02 //</p>
+          <h3 class="text-lg font-display uppercase text-white mb-1">Next.js</h3>
+          <p class="text-sm text-[#8A8A99]">React framework for SSR.</p>
+        </div>
+        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-4" data-aos="fade-up" data-aos-delay="200">
+          <p class="text-xs text-[#B89CFF] font-mono mb-1">03 //</p>
+          <h3 class="text-lg font-display uppercase text-white mb-1">Node.js</h3>
+          <p class="text-sm text-[#8A8A99]">Server‑side JavaScript runtime.</p>
+        </div>
+        <!-- Add more skill cards as needed -->
+      </div>
     </div>
   </section>
 
   <!-- CONTACT -->
-  <section class="bg-gray-800 py-12" id="contact" data-aos="fade-up">
-    <div class="max-w-4xl mx-auto px-4 text-center" data-aos="fade-up">
-      <h2 class="text-3xl font-semibold mb-4 text-gray-100">Контакты</h2>
-      <p class="mb-2 text-gray-300">Email: <a href="mailto:romanov.ip23@gmail.com" class="underline hover:text-emerald-400">romanov.ip23@gmail.com</a></p>
-      <form class="mt-4 space-y-4" action="https://formspree.io/f/your-form-id" method="POST">
-        <input type="text" name="name" placeholder="Ваше имя" required class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-200 focus:outline-none focus:border-emerald-500"/>
-        <textarea name="message" placeholder="Сообщение" rows="4" required class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-200 focus:outline-none focus:border-emerald-500"></textarea>
-        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-2 rounded transition">Отправить</button>
+  <section class="py-20 bg-[#0D0D14]" id="contact">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12">
+      <div data-aos="fade-right">
+        <h2 class="text-3xl font-display font-bold text-white mb-4">Get in Touch</h2>
+        <p class="text-[#8A8A99] mb-6">We’d love to hear about your next project. Drop us a line and we’ll get back to you shortly.</p>
+        <p class="text-[#8A8A99]"><strong>Email:</strong> <a href="mailto:romanov.ip23@gmail.com" class="underline text-[#B89CFF] hover:text-white">romanov.ip23@gmail.com</a></p>
+      </div>
+      <form class="space-y-4" action="https://formspree.io/f/your-form-id" method="POST" data-aos="fade-left">
+        <input type="text" name="name" placeholder="Your Name" required class="w-full px-4 py-2 bg-[#050508] border border-[#8A8A99]/30 rounded text-[#8A8A99] focus:outline-none focus:border-[#B89CFF]" />
+        <input type="email" name="email" placeholder="Your Email" required class="w-full px-4 py-2 bg-[#050508] border border-[#8A8A99]/30 rounded text-[#8A8A99] focus:outline-none focus:border-[#B89CFF]" />
+        <textarea name="message" placeholder="Your Message" rows="4" required class="w-full px-4 py-2 bg-[#050508] border border-[#8A8A99]/30 rounded text-[#8A8A99] focus:outline-none focus:border-[#B89CFF]"></textarea>
+        <button type="submit" class="w-full bg-[#B89CFF] hover:bg-[#9a7bff] text-white py-2 rounded transition">Send Message</button>
       </form>
     </div>
   </section>
 
-  <footer class="bg-gray-900 text-gray-600 py-4 text-center text-sm">
-    © 2026 Yehor Romanov. Все права защищены.
+  <!-- FOOTER -->
+  <footer class="bg-[#050508] py-6 text-center text-sm text-[#8A8A99]">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+      <div class="text-white mb-4 md:mb-0">WEB TACTICS</div>
+      <div class="space-x-4">
+        <a href="#" class="hover:text-[#B89CFF]">Twitter</a>
+        <a href="#" class="hover:text-[#B89CFF]">LinkedIn</a>
+        <a href="#" class="hover:text-[#B89CFF]">Instagram</a>
+      </div>
+      <div>© 2026 Yehor Romanov. All rights reserved.</div>
+    </div>
   </footer>
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-<script>
-  AOS.init({
-    duration: 800,
-    once: true,
-    easing: 'ease-out-back'
-  });
-</script>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800,
+      once: true,
+      easing: 'ease-out-back',
+    });
+  </script>
 </body>
 </html>
