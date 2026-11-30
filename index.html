@@ -2,28 +2,86 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Портфолио Фрилансера</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yehor Romanov – Портфолио</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-100 text-gray-800 p-8">
-  <h1 class="text-3xl font-bold mb-4">[Ваше Имя] – Веб‑разработчик</h1>
-  <p class="mb-6">Создаю сайты и мобильные приложения (React, Node.js, React‑Native).</p>
-  <section class="mb-8">
-    <h2 class="text-2xl font-semibold mb-2">Проекты</h2>
-    <ul class="list-disc pl-5">
-      <li>Landing page для стартапа – <a href="#" class="text-blue-600 underline">демо</a></li>
-      <li>Мобильное приложение‑калькулятор – <a href="#" class="text-blue-600 underline">демо</a></li>
-      <li>Корпоративный сайт компании – <a href="#" class="text-blue-600 underline">демо</a></li>
-    </ul>
+<body class="bg-gray-900 text-gray-100 antialiased">
+  <!-- HERO -->
+  <section class="py-20 bg-gray-800" id="hero">
+    <div class="max-w-4xl mx-auto text-center px-4">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Yehor Romanov</h1>
+      <p class="text-lg text-gray-300 mb-6">делаю сайты и приложения</p>
+      <a href="#contact" class="inline-block bg-emerald-600 text-white py-2 px-6 rounded hover:bg-emerald-500 transition">Связаться</a>
+    </div>
   </section>
-  <section class="mb-8">
-    <h2 class="text-2xl font-semibold mb-2">Навыки</h2>
-    <p>HTML5, CSS3, JavaScript (ES6+), React, Next.js, Node.js, Express, React‑Native, TypeScript, Git, CI/CD.</p>
+
+  <!-- ABOUT -->
+  <section class="py-16" id="about">
+    <div class="max-w-4xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h2 class="text-3xl font-semibold mb-4 text-gray-100">Обо мне</h2>
+        <p class="text-gray-300 mb-4">Я – веб‑разработчик, специализируюсь на создании современных сайтов и мобильных приложений. За последние годы реализовал несколько проектов, от лендингов до полноценных SaaS‑приложений.</p>
+        <p class="text-gray-300">Мои ключевые компетенции: React, Next.js, Node.js, React‑Native, TypeScript, Tailwind CSS.</p>
+      </div>
+      <div class="flex justify-center">
+        <img src="https://via.placeholder.com/300x300?text=Фото" alt="Фото" class="rounded-full w-72 h-72 object-cover shadow-lg border-4 border-emerald-600">
+      </div>
+    </div>
   </section>
-  <section>
-    <h2 class="text-2xl font-semibold mb-2">Контакты</h2>
-    <p>Email: <a href="mailto:you@example.com" class="text-blue-600 underline">you@example.com</a></p>
-    <p>LinkedIn: <a href="https://www.linkedin.com/in/yourprofile" class="text-blue-600 underline" target="_blank">yourprofile</a></p>
+
+  <!-- PROJECTS -->
+  <section class="py-16 bg-gray-800" id="projects">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-semibold text-center mb-8 text-gray-100">Проекты</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="border border-gray-700 rounded-lg p-4 hover:shadow-xl transition">
+          <h3 class="font-medium mb-2 text-gray-200">Проект 1</h3>
+          <p class="text-sm text-gray-400 mb-2">React, Tailwind, Vercel</p>
+          <a href="#" class="text-emerald-400 hover:underline text-sm">Демо</a>
+        </div>
+        <div class="border border-gray-700 rounded-lg p-4 hover:shadow-xl transition">
+          <h3 class="font-medium mb-2 text-gray-200">Проект 2</h3>
+          <p class="text-sm text-gray-400 mb-2">React‑Native, Expo, Firebase</p>
+          <a href="#" class="text-emerald-400 hover:underline text-sm">Демо</a>
+        </div>
+        <div class="border border-gray-700 rounded-lg p-4 hover:shadow-xl transition">
+          <h3 class="font-medium mb-2 text-gray-200">Проект 3</h3>
+          <p class="text-sm text-gray-400 mb-2">Next.js, TypeScript, Netlify</p>
+          <a href="#" class="text-emerald-400 hover:underline text-sm">Демо</a>
+        </div>
+      </div>
+    </div>
   </section>
+
+  <!-- SKILLS -->
+  <section class="py-16" id="skills">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-semibold mb-6 text-gray-100">Навыки</h2>
+      <ul class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-left mx-auto max-w-2xl text-gray-300">
+        <li>HTML5 / CSS3</li>
+        <li>JavaScript (ES6+)</li>
+        <li>React / Next.js</li>
+        <li>Node.js / Express</li>
+        <li>React‑Native / Expo</li>
+        <li>TypeScript</li>
+        <li>Git / GitHub</li>
+        <li>CI/CD (GitHub Actions, Netlify)</li>
+        <li>UI/UX basics</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="bg-gray-800 py-12" id="contact">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-semibold mb-4 text-gray-100">Контакты</h2>
+      <p class="mb-2 text-gray-300">Email: <a href="mailto:romanov.ip23@gmail.com" class="underline hover:text-emerald-400">romanov.ip23@gmail.com</a></p>
+    </div>
+  </section>
+
+  <footer class="bg-gray-900 text-gray-600 py-4 text-center text-sm">
+    © 2026 Yehor Romanov. Все права защищены.
+  </footer>
 </body>
 </html>
