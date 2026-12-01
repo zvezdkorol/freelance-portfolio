@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PULSE™ — SaaS Product Interface &amp; Component System</title>
+    <meta
+      name="description"
+      content="Clean SaaS analytics interface designed in Figma and built with interactive HTML, CSS, and JavaScript components."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="app-shell">
+      <!-- ================================================================
+           SIDEBAR NAVIGATION
+           ================================================================ -->
+      <aside id="sidebar" class="sidebar" aria-label="Workspace navigation">
+        <div>
+          <!-- Workspace Header -->
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 6px 20px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div
+                style="width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#8b5cf6,#38bdf8);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;"
+              >
+                P
+              </div>
+              <div>
+                <div style="font-size:14px;font-weight:700;letter-spacing:-0.02em;">PULSE™</div>
+                <div class="font-mono" style="font-size:10.5px;color:var(--ink-muted);">FIGMA → CODE v2.4</div>
+              </div>
+            </div>
+            <span
+              class="font-mono"
+              style="font-size:10px;padding:2px 6px;border-radius:6px;background:var(--accent-soft);color:var(--accent-bright);"
+            >
+              PRO
+            </span>
+          </div>
+
+          <!-- Quick Command Trigger -->
+          <button
+            id="cmd-trigger"
+            type="button"
+            style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:8px 11px;margin-bottom:18px;border-radius:9px;border:1px solid var(--border-subtle);background:var(--bg-elevated);color:var(--ink-secondary);font-size:12.5px;cursor:pointer;"
+          >
+            <span>Quick Search...</span>
+            <kbd
+              class="font-mono"
+              style="font-size:10.5px;padding:2px 6px;border-radius:5px;border:1px solid var(--border-strong);background:var(--bg-surface);"
+            >
+              ⌘K
+            </kbd>
+          </button>
+
+          <!-- View Tabs -->
+          <div style="font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-muted);padding:0 10px 8px;">
+            Workspace
+          </div>
+          <nav style="display:flex;flex-direction:column;gap:4px;">
+            <button type="button" class="nav-item is-active" data-view="overview">
+              <span>◫</span> Overview
+            </button>
+            <button type="button" class="nav-item" data-view="customers">
+              <span>◎</span> Customers
+            </button>
+            <button type="button" class="nav-item" data-view="components">
+              <span>❖</span> Figma Components
+            </button>
+          </nav>
+        </div>
+
+        <!-- Bottom Portfolio Backlink & Status -->
+        <div style="border-top:1px solid var(--border-subtle);padding-top:14px;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-secondary);padding:0 6px;">
+            <span style="width:7px;height:7px;border-radius:50%;background:#10b981;"></span>
+            All API systems operational
+          </div>
+          <a
+            href="../../index.html#projects"
+            class="btn"
+            style="text-decoration:none;width:100%;justify-content:space-between;font-size:12px;"
+          >
+            <span>← Back to Portfolio</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- ================================================================
+           MAIN WORKSPACE
+           ================================================================ -->
+      <div style="display:flex;flex-direction:column;min-width:0;">
+        <!-- Top Bar -->
+        <header class="topbar">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <button id="mobile-nav-btn" type="button" class="btn" style="display:none;padding:7px 10px;" aria-label="Open menu">
+              ☰
+            </button>
+            <div>
+              <h1 id="view-title" style="margin:0;font-size:16px;font-weight:600;letter-spacing:-0.01em;">
+                Product Overview
+              </h1>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <!-- Segmented Timeframe Control -->
+            <div class="segmented" role="group" aria-label="Timeframe filter">
+              <button type="button" class="segmented-btn" data-range="7d">7D</button>
+              <button type="button" class="segmented-btn is-active" data-range="30d">30D</button>
+              <button type="button" class="segmented-btn" data-range="90d">90D</button>
+            </div>
+
+            <!-- Theme Toggle -->
+            <button id="theme-toggle" type="button" class="btn" title="Toggle Dark / Light Theme">
+              <span id="theme-icon">☀</span>
+              <span id="theme-label">Light</span>
+            </button>
+
+            <!-- Export Action -->
+            <button id="export-btn" type="button" class="btn btn-primary">
+              Export CSV
+            </button>
+          </div>
+        </header>
+
+        <!-- Dynamic Views Container -->
+        <main class="main-content">
+          <!-- VIEW 1: OVERVIEW -->
+          <section id="view-overview" class="view-section">
+            <!-- KPI Grid -->
+            <div class="kpi-grid">
+              <div class="card" style="padding:20px;">
+                <div style="font-size:12.5px;color:var(--ink-secondary);margin-bottom:8px;">Monthly Recurring Revenue</div>
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+                  <div id="kpi-mrr" style="font-size:26px;font-weight:700;letter-spacing:-0.03em;">$84,290</div>
+                  <span id="kpi-mrr-delta" class="badge badge-active">+18.4%</span>
+                </div>
+              </div>
+              <div class="card" style="padding:20px;">
+                <div style="font-size:12.5px;color:var(--ink-secondary);margin-bottom:8px;">Active Workspaces</div>
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+                  <div id="kpi-users" style="font-size:26px;font-weight:700;letter-spacing:-0.03em;">2,418</div>
+                  <span id="kpi-users-delta" class="badge badge-active">+11.2%</span>
+                </div>
+              </div>
+              <div class="card" style="padding:20px;">
+                <div style="font-size:12.5px;color:var(--ink-secondary);margin-bottom:8px;">Trial Conversion</div>
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+                  <div id="kpi-conv" style="font-size:26px;font-weight:700;letter-spacing:-0.03em;">24.6%</div>
+                  <span id="kpi-conv-delta" class="badge badge-trial">+3.1%</span>
+                </div>
+              </div>
+              <div class="card" style="padding:20px;">
+                <div style="font-size:12.5px;color:var(--ink-secondary);margin-bottom:8px;">Net Churn Rate</div>
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+                  <div id="kpi-churn" style="font-size:26px;font-weight:700;letter-spacing:-0.03em;">1.42%</div>
+                  <span class="badge badge-active">-0.3%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chart + System Health Split -->
+            <div class="dashboard-split">
+              <div class="card" style="padding:22px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                  <div>
+                    <h2 style="margin:0;font-size:15px;font-weight:600;">Revenue Velocity</h2>
+                    <p style="margin:4px 0 0;font-size:12.5px;color:var(--ink-secondary);">
+                      Hover bars to inspect period breakdown
+                    </p>
+                  </div>
+                  <span class="font-mono" style="font-size:11.5px;color:var(--accent-bright);">USD · REALTIME</span>
+                </div>
+                <div id="revenue-chart" class="chart-bars"></div>
+              </div>
+
+              <div class="card" style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;">
+                <div>
+                  <h2 style="margin:0;font-size:15px;font-weight:600;">Figma Design Tokens</h2>
+                  <p style="margin:4px 0 18px;font-size:12.5px;color:var(--ink-secondary);">
+                    Live interactive controls synced to CSS variables.
+                  </p>
+
+                  <div style="display:flex;flex-direction:column;gap:14px;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <div>
+                        <div style="font-size:13px;font-weight:500;">Live Telemetry Polling</div>
+                        <div style="font-size:11.5px;color:var(--ink-muted);">Auto-refresh metrics every 5s</div>
+                      </div>
+                      <button type="button" class="switch is-on" data-switch="telemetry" aria-label="Toggle telemetry"></button>
+                    </div>
+
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <div>
+                        <div style="font-size:13px;font-weight:500;">Compact Table Density</div>
+                        <div style="font-size:11.5px;color:var(--ink-muted);">Reduce row vertical padding</div>
+                      </div>
+                      <button type="button" class="switch" data-switch="density" aria-label="Toggle compact density"></button>
+                    </div>
+
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <div>
+                        <div style="font-size:13px;font-weight:500;">AI Anomaly Alerts</div>
+                        <div style="font-size:11.5px;color:var(--ink-muted);">Flag churn risk automatically</div>
+                      </div>
+                      <button type="button" class="switch is-on" data-switch="alerts" aria-label="Toggle anomaly alerts"></button>
+                    </div>
+                  </div>
+                </div>
+
+                <button id="copy-tokens-btn" type="button" class="btn" style="width:100%;margin-top:20px;">
+                  Copy CSS Design Tokens
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Customers Table -->
+            <div class="card" style="margin-top:16px;overflow:hidden;">
+              <div style="padding:18px 20px;border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                <div>
+                  <h2 style="margin:0;font-size:15px;font-weight:600;">Active Accounts</h2>
+                  <p style="margin:3px 0 0;font-size:12px;color:var(--ink-secondary);">
+                    Click any row to open account inspector drawer
+                  </p>
+                </div>
+
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <input
+                    id="table-search"
+                    type="search"
+                    placeholder="Filter workspace..."
+                    style="padding:7px 12px;border-radius:8px;border:1px solid var(--border-subtle);background:var(--bg-elevated);color:var(--ink-primary);font-size:12.5px;outline:none;"
+                  />
+                  <div class="segmented" role="group" aria-label="Status filter">
+                    <button type="button" class="segmented-btn is-active" data-status="all">All</button>
+                    <button type="button" class="segmented-btn" data-status="active">Active</button>
+                    <button type="button" class="segmented-btn" data-status="trial">Trial</button>
+                    <button type="button" class="segmented-btn" data-status="risk">At Risk</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table id="accounts-table">
+                  <thead>
+                    <tr>
+                      <th class="sortable" data-sort="name">Workspace ↕</th>
+                      <th>Plan</th>
+                      <th class="sortable" data-sort="status">Status ↕</th>
+                      <th class="sortable" data-sort="mrr">MRR ↕</th>
+                      <th>Usage</th>
+                    </tr>
+                  </thead>
+                  <tbody id="accounts-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 2: CUSTOMERS (Reuses interactive filterable directory) -->
+          <section id="view-customers" class="view-section" style="display:none;">
+            <div class="card" style="padding:24px;">
+              <h2 style="margin:0 0 8px;font-size:18px;font-weight:600;">Customer Directory</h2>
+              <p style="margin:0 0 20px;font-size:13.5px;color:var(--ink-secondary);">
+                Full workspace breakdown synced with live filtering and slide-over inspection.
+              </p>
+              <div id="customers-cards-grid" class="kpi-grid"></div>
+            </div>
+          </section>
+
+          <!-- VIEW 3: FIGMA COMPONENTS SHOWCASE -->
+          <section id="view-components" class="view-section" style="display:none;">
+            <div class="card" style="padding:24px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+                <div>
+                  <h2 style="margin:0 0 6px;font-size:18px;font-weight:600;">Figma → CSS Component Library</h2>
+                  <p style="margin:0;font-size:13.5px;color:var(--ink-secondary);">
+                    Interactive states, spacing tokens, and accessible contrast verified across both themes.
+                  </p>
+                </div>
+                <span class="badge badge-trial">100% Vanilla JS · Zero Dependencies</span>
+              </div>
+
+              <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+                <div style="padding:18px;border:1px solid var(--border-subtle);border-radius:12px;background:var(--bg-elevated);">
+                  <div class="font-mono" style="font-size:11px;color:var(--ink-muted);margin-bottom:12px;">COMPONENT / BUTTONS</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <button type="button" class="btn btn-primary" onclick="showToast('Primary button triggered')">Primary</button>
+                    <button type="button" class="btn" onclick="showToast('Secondary button triggered')">Secondary</button>
+                  </div>
+                </div>
+
+                <div style="padding:18px;border:1px solid var(--border-subtle);border-radius:12px;background:var(--bg-elevated);">
+                  <div class="font-mono" style="font-size:11px;color:var(--ink-muted);margin-bottom:12px;">COMPONENT / STATUS BADGES</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <span class="badge badge-active"><span class="badge-dot"></span>Active</span>
+                    <span class="badge badge-trial"><span class="badge-dot"></span>Trial</span>
+                    <span class="badge badge-risk"><span class="badge-dot"></span>At Risk</span>
+                  </div>
+                </div>
+
+                <div style="padding:18px;border:1px solid var(--border-subtle);border-radius:12px;background:var(--bg-elevated);">
+                  <div class="font-mono" style="font-size:11px;color:var(--ink-muted);margin-bottom:12px;">TOKENS / PALETTE</div>
+                  <div style="display:flex;gap:8px;">
+                    <span title="#8b5cf6" style="width:28px;height:28px;border-radius:8px;background:#8b5cf6;display:inline-block;"></span>
+                    <span title="#10b981" style="width:28px;height:28px;border-radius:8px;background:#10b981;display:inline-block;"></span>
+                    <span title="#f59e0b" style="width:28px;height:28px;border-radius:8px;background:#f59e0b;display:inline-block;"></span>
+                    <span title="#f43f5e" style="width:28px;height:28px;border-radius:8px;background:#f43f5e;display:inline-block;"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         SLIDE-OVER ACCOUNT INSPECTOR DRAWER
+         ================================================================ -->
+    <div id="inspector-drawer" class="drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-panel">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--border-subtle);">
+            <span class="font-mono" style="font-size:11px;color:var(--accent-bright);">ACCOUNT INSPECTOR</span>
+            <button id="drawer-close" type="button" class="btn" style="padding:5px 10px;">✕</button>
+          </div>
+
+          <div style="margin-top:20px;">
+            <h3 id="drawer-title" style="margin:0;font-size:20px;font-weight:700;">Workspace</h3>
+            <p id="drawer-plan" style="margin:4px 0 16px;font-size:13px;color:var(--ink-secondary);"></p>
+            <div id="drawer-badge"></div>
+          </div>
+
+          <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="padding:14px;border-radius:10px;border:1px solid var(--border-subtle);background:var(--bg-elevated);">
+              <div style="font-size:11px;color:var(--ink-muted);">Monthly MRR</div>
+              <div id="drawer-mrr" style="font-size:20px;font-weight:700;margin-top:4px;"></div>
+            </div>
+            <div style="padding:14px;border-radius:10px;border:1px solid var(--border-subtle);background:var(--bg-elevated);">
+              <div style="font-size:11px;color:var(--ink-muted);">Seat Utilization</div>
+              <div id="drawer-usage" style="font-size:20px;font-weight:700;margin-top:4px;"></div>
+            </div>
+          </div>
+
+          <div style="margin-top:20px;">
+            <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:8px;">API Quota Consumption</div>
+            <div style="height:8px;border-radius:999px;background:var(--bg-elevated);overflow:hidden;">
+              <div id="drawer-bar" style="height:100%;background:var(--accent);border-radius:999px;transition:width 0.35s ease;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;padding-top:16px;border-top:1px solid var(--border-subtle);">
+          <button id="drawer-ping-btn" type="button" class="btn btn-primary" style="flex:1;">Send Check-in</button>
+          <button id="drawer-close-secondary" type="button" class="btn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         COMMAND PALETTE MODAL (⌘K)
+         ================================================================ -->
+    <div id="cmd-modal" class="cmd-overlay" role="dialog" aria-modal="true" aria-label="Command Palette">
+      <div class="cmd-box">
+        <div style="padding:14px 16px;border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;gap:10px;">
+          <span style="color:var(--ink-muted);">⌘</span>
+          <input
+            id="cmd-input"
+            type="text"
+            placeholder="Type a command (e.g. theme, overview, export, tokens)..."
+            style="width:100%;border:none;background:transparent;color:var(--ink-primary);font-size:14px;outline:none;"
+          />
+          <kbd class="font-mono" style="font-size:11px;color:var(--ink-muted);">ESC</kbd>
+        </div>
+        <div id="cmd-list" style="padding:8px;max-height:280px;overflow-y:auto;"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
