@@ -22,24 +22,24 @@ const RENDERS = {
 
 const FINISHES = {
   obsidian: {
-    accent: '#b89cff',
-    glow: 'rgba(184, 156, 255, 0.28)',
-    metallic: '0.15',
-    roughness: '0.42',
+    accent: '#e87a3d',
+    glow: 'rgba(232, 122, 61, 0.28)',
+    metallic: '0.82',
+    roughness: '0.26',
     ior: '1.52',
   },
   titanium: {
-    accent: '#94a3b8',
-    glow: 'rgba(148, 163, 184, 0.28)',
+    accent: '#d9b382',
+    glow: 'rgba(217, 179, 130, 0.28)',
     metallic: '0.96',
-    roughness: '0.24',
+    roughness: '0.22',
     ior: '2.50',
   },
   amber: {
-    accent: '#f59e0b',
-    glow: 'rgba(245, 158, 11, 0.24)',
-    metallic: '0.68',
-    roughness: '0.18',
+    accent: '#f2c98a',
+    glow: 'rgba(242, 201, 138, 0.24)',
+    metallic: '0.45',
+    roughness: '0.38',
     ior: '1.48',
   },
 };

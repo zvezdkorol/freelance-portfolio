@@ -3,13 +3,13 @@
    ========================================================================== */
 
 :root {
-  --bg: #07070b;
-  --surface: #0e0e15;
-  --border: rgba(255, 255, 255, 0.09);
-  --ink: #f5f4f0;
-  --muted: #8b8b99;
-  --accent: #b89cff;
-  --accent-glow: rgba(184, 156, 255, 0.28);
+  --bg: #120e0c;
+  --surface: #1b1512;
+  --border: rgba(244, 236, 228, 0.1);
+  --ink: #f4ece4;
+  --muted: #a39589;
+  --accent: #e87a3d;
+  --accent-glow: rgba(232, 122, 61, 0.28);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -52,7 +52,7 @@ body {
   top: 0;
   z-index: 40;
   backdrop-filter: blur(16px);
-  background: rgba(7, 7, 11, 0.78);
+  background: rgba(18, 14, 12, 0.82);
   border-bottom: 1px solid var(--border);
 }
 
@@ -142,8 +142,8 @@ body {
   transition: opacity 0.3s ease;
   background-size: 40px 40px;
   background-image:
-    linear-gradient(to right, rgba(184, 156, 255, 0.16) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(184, 156, 255, 0.16) 1px, transparent 1px);
+    linear-gradient(to right, rgba(232, 122, 61, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 122, 61, 0.18) 1px, transparent 1px);
 }
 
 .blender-grid-overlay.is-visible {
