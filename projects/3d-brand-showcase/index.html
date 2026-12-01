@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ORBIT-01® — 3D Brand Showcase &amp; Product Launch</title>
+    <meta
+      name="description"
+      content="Visual brand identity and custom 3D assets rendered in Blender Cycles for the ORBIT-01 spatial hardware launch."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span
+            style="width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent);"
+          ></span>
+          <strong style="font-size:15px;letter-spacing:0.06em;">ORBIT-01®</strong>
+          <span class="font-mono" style="font-size:11px;color:var(--muted);">BLENDER CYCLES · ACEScg</span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;">
+          <a href="#identity" class="pill-btn">Brand System</a>
+          <a href="../../index.html#projects" class="pill-btn">← Portfolio</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================================================================
+           HERO & INTERACTIVE 3D BLENDER STAGE
+           ================================================================ -->
+      <section style="padding:56px 0 72px;border-bottom:1px solid var(--border);">
+        <div class="container">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px;">
+            <div>
+              <div class="font-mono" style="font-size:11.5px;color:var(--accent);letter-spacing:0.18em;margin-bottom:12px;">
+                CASE 03 // 3D BRAND SHOWCASE
+              </div>
+              <h1 style="margin:0;font-size:clamp(2.4rem,5.5vw,4.8rem);line-height:0.95;letter-spacing:-0.03em;">
+                SCULPTURAL
+                <span class="font-serif-editorial" style="font-style:italic;font-weight:600;color:var(--accent);">
+                  spatial
+                </span>
+                SOUND
+              </h1>
+            </div>
+
+            <p style="margin:0;max-width:420px;font-size:15px;line-height:1.65;color:var(--muted);">
+              Complete visual identity, custom Cycles X 3D product renders, and interactive web launch experience for the
+              ORBIT-01 acoustic monolith.
+            </p>
+          </div>
+
+          <!-- Stage Controls -->
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;" role="group" aria-label="Render camera angle">
+              <button type="button" class="pill-btn is-active" data-render="hero">01 / Hero Render</button>
+              <button type="button" class="pill-btn" data-render="exploded">02 / Exploded Assembly</button>
+              <button type="button" class="pill-btn" data-render="material">03 / Material Study</button>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button id="toggle-grid-btn" type="button" class="pill-btn">Viewport Grid: Off</button>
+              <button id="toggle-shader-btn" type="button" class="pill-btn">Clay / Monochrome</button>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Tilt Stage -->
+          <div class="stage-wrapper">
+            <div id="stage-card" class="stage-card">
+              <img
+                id="stage-img"
+                src="./assets/render-hero.jpg"
+                alt="ORBIT-01 Blender Cycles 3D product render"
+                class="stage-image"
+              />
+              <div id="blender-grid" class="blender-grid-overlay"></div>
+
+              <!-- HUD Telemetry -->
+              <div
+                style="position:absolute;inset-x:0;bottom:0;padding:22px 26px;background:linear-gradient(to top,rgba(7,7,11,0.92),transparent);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;"
+              >
+                <div>
+                  <div id="render-caption-tag" class="font-mono" style="font-size:11px;color:var(--accent);">
+                    SCENE 01 · CYCLES X · 4096 SAMPLES
+                  </div>
+                  <div id="render-caption-title" style="font-size:19px;font-weight:600;margin-top:4px;">
+                    Obsidian Ceramic &amp; Brushed Titanium Enclosure
+                  </div>
+                </div>
+                <span class="font-mono" style="font-size:11.5px;color:var(--muted);">
+                  MOVE CURSOR TO TILT 3D STAGE
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           MATERIAL SHADERS & BLENDER PIPELINE
+           ================================================================ -->
+      <section style="padding:72px 0;border-bottom:1px solid var(--border);">
+        <div class="container two-col">
+          <div class="spec-card">
+            <div class="font-mono" style="font-size:11px;color:var(--accent);letter-spacing:0.15em;margin-bottom:10px;">
+              BLENDER SHADER SYSTEM
+            </div>
+            <h2 style="margin:0 0 12px;font-size:28px;letter-spacing:-0.02em;">Surface &amp; Finish Selector</h2>
+            <p style="margin:0 0 22px;font-size:14.5px;color:var(--muted);line-height:1.6;">
+              Select a physical edition to inspect its Principled BSDF shader parameters and synchronize the launch
+              palette.
+            </p>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;">
+              <button type="button" class="pill-btn is-active" data-finish="obsidian">Obsidian Matte</button>
+              <button type="button" class="pill-btn" data-finish="titanium">Raw Titanium</button>
+              <button type="button" class="pill-btn" data-finish="amber">Solaris Amber</button>
+            </div>
+
+            <div class="three-col" style="gap:12px;">
+              <div style="padding:14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,0.02);">
+                <div class="font-mono" style="font-size:10.5px;color:var(--muted);">METALLIC</div>
+                <div id="shader-metallic" style="font-size:20px;font-weight:700;margin-top:4px;">0.15</div>
+              </div>
+              <div style="padding:14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,0.02);">
+                <div class="font-mono" style="font-size:10.5px;color:var(--muted);">ROUGHNESS</div>
+                <div id="shader-roughness" style="font-size:20px;font-weight:700;margin-top:4px;">0.42</div>
+              </div>
+              <div style="padding:14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,0.02);">
+                <div class="font-mono" style="font-size:10.5px;color:var(--muted);">IOR</div>
+                <div id="shader-ior" style="font-size:20px;font-weight:700;margin-top:4px;">1.52</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brand Identity & Color Swatches -->
+          <div id="identity" class="spec-card">
+            <div class="font-mono" style="font-size:11px;color:var(--accent);letter-spacing:0.15em;margin-bottom:10px;">
+              VISUAL BRAND IDENTITY
+            </div>
+            <h2 style="margin:0 0 12px;font-size:28px;letter-spacing:-0.02em;">Color &amp; Type System</h2>
+            <p style="margin:0 0 20px;font-size:14.5px;color:var(--muted);line-height:1.6;">
+              Click any swatch to copy its HEX token. Pairing geometric grotesque with editorial serif italics.
+            </p>
+
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <button type="button" class="swatch-btn" data-hex="#07070B">
+                <span style="display:flex;align-items:center;gap:12px;">
+                  <span style="width:24px;height:24px;border-radius:6px;background:#07070B;border:1px solid rgba(255,255,255,0.2);"></span>
+                  <strong>Obsidian Void</strong>
+                </span>
+                <span class="font-mono" style="font-size:12px;color:var(--muted);">#07070B</span>
+              </button>
+
+              <button type="button" class="swatch-btn" data-hex="#B89CFF">
+                <span style="display:flex;align-items:center;gap:12px;">
+                  <span style="width:24px;height:24px;border-radius:6px;background:#B89CFF;"></span>
+                  <strong>Ultraviolet Rim</strong>
+                </span>
+                <span class="font-mono" style="font-size:12px;color:var(--muted);">#B89CFF</span>
+              </button>
+
+              <button type="button" class="swatch-btn" data-hex="#F5F4F0">
+                <span style="display:flex;align-items:center;gap:12px;">
+                  <span style="width:24px;height:24px;border-radius:6px;background:#F5F4F0;"></span>
+                  <strong>Ceramic Alabaster</strong>
+                </span>
+                <span class="font-mono" style="font-size:12px;color:var(--muted);">#F5F4F0</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           LAUNCH DELIVERABLES
+           ================================================================ -->
+      <section style="padding:64px 0 88px;">
+        <div class="container">
+          <div class="three-col">
+            <div class="spec-card">
+              <div class="font-mono" style="font-size:11px;color:var(--accent);margin-bottom:10px;">01 / 3D ASSETS</div>
+              <h3 style="margin:0 0 8px;font-size:19px;">Sub-D Modeling &amp; Lookdev</h3>
+              <p style="margin:0;font-size:14px;color:var(--muted);line-height:1.6;">
+                Precision CAD-to-Blender quad topology, procedural micro-scratches, and studio HDRI lighting rigs.
+              </p>
+            </div>
+
+            <div class="spec-card">
+              <div class="font-mono" style="font-size:11px;color:var(--accent);margin-bottom:10px;">02 / BRANDING</div>
+              <h3 style="margin:0 0 8px;font-size:19px;">Packaging &amp; Guidelines</h3>
+              <p style="margin:0;font-size:14px;color:var(--muted);line-height:1.6;">
+                Monochrome unboxing system, embossed typography hierarchy, and unified digital-to-print color space.
+              </p>
+            </div>
+
+            <div class="spec-card">
+              <div class="font-mono" style="font-size:11px;color:var(--accent);margin-bottom:10px;">03 / WEB LAUNCH</div>
+              <h3 style="margin:0 0 8px;font-size:19px;">Interactive Showcase</h3>
+              <p style="margin:0;font-size:14px;color:var(--muted);line-height:1.6;">
+                Lightweight 60fps perspective stage, shader finish explorer, and responsive product storytelling.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
