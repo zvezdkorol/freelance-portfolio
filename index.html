@@ -31,6 +31,7 @@
     body {
       background-color: #050508;
       color: #8A8A99;
+      overflow-x: clip;
     }
     .neon-ring {
       box-shadow:
@@ -297,7 +298,8 @@
   <script>
     AOS.init({
       duration: 800,
-      once: true,
+      once: false,
+      mirror: true,
       easing: 'ease-out-back',
     });
   </script>
