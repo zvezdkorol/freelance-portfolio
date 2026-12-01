@@ -42,6 +42,61 @@
     .neon-card-glow {
       background: radial-gradient(circle at 50% 55%, rgba(184, 156, 255, 0.2) 0%, rgba(13, 13, 20, 0.95) 65%);
     }
+
+    /* Cursor tracker overlay matched to dark + lavender theme */
+    #cursor-tracker {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    #cursor-box {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border: 1.5px dashed #B89CFF;
+      box-shadow: 0 0 12px rgba(184, 156, 255, 0.25);
+      transform: translate(-50%, -50%);
+      box-sizing: border-box;
+    }
+    #line-x {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 0;
+      border-top: 1px dashed rgba(184, 156, 255, 0.3);
+    }
+    #line-y {
+      position: absolute;
+      top: 0;
+      width: 0;
+      height: 100%;
+      border-left: 1px dashed rgba(184, 156, 255, 0.3);
+    }
+    #cursor-coords {
+      position: absolute;
+      background: rgba(13, 13, 20, 0.9);
+      color: #B89CFF;
+      border: 1px solid rgba(184, 156, 255, 0.35);
+      backdrop-filter: blur(4px);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      padding: 3px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transform: translate(26px, 26px);
+    }
+    @media (hover: none), (pointer: coarse) {
+      #cursor-tracker {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body class="bg-[#050508] text-[#8A8A99] font-body antialiased selection:bg-[#B89CFF] selection:text-[#050508]">
@@ -294,6 +349,14 @@
     </div>
   </footer>
 
+  <!-- Cursor tracker -->
+  <div id="cursor-tracker" aria-hidden="true">
+    <div id="line-x"></div>
+    <div id="line-y"></div>
+    <div id="cursor-box"></div>
+    <div id="cursor-coords">X: 0 | Y: 0</div>
+  </div>
+
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script>
     AOS.init({
@@ -301,6 +364,35 @@
       once: false,
       mirror: true,
       easing: 'ease-out-back',
+    });
+
+    const tracker = document.getElementById('cursor-tracker');
+    const box = document.getElementById('cursor-box');
+    const lineX = document.getElementById('line-x');
+    const lineY = document.getElementById('line-y');
+    const coords = document.getElementById('cursor-coords');
+
+    document.addEventListener('mousemove', (e) => {
+      const x = e.clientX;
+      const y = e.clientY;
+
+      tracker.style.opacity = '1';
+      box.style.left = `${x}px`;
+      box.style.top = `${y}px`;
+      lineX.style.top = `${y}px`;
+      lineY.style.left = `${x}px`;
+
+      coords.style.left = `${x}px`;
+      coords.style.top = `${y}px`;
+      coords.textContent = `X: ${x} | Y: ${y}`;
+
+      const offsetX = x + 130 > window.innerWidth ? '-115%' : '26px';
+      const offsetY = y + 60 > window.innerHeight ? '-135%' : '26px';
+      coords.style.transform = `translate(${offsetX}, ${offsetY})`;
+    });
+
+    document.addEventListener('mouseleave', () => {
+      tracker.style.opacity = '0';
     });
   </script>
 </body>
