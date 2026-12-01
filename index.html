@@ -57,11 +57,12 @@
     }
     #cursor-box {
       position: absolute;
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
       border: 1.5px dashed #B89CFF;
       box-shadow: 0 0 12px rgba(184, 156, 255, 0.25);
-      transform: translate(-50%, -50%);
+      /* Center visually around the OS cursor arrow (+6px, +9px from tip) */
+      transform: translate(calc(-50% + 6px), calc(-50% + 9px));
       box-sizing: border-box;
     }
     #line-x {
@@ -385,8 +386,8 @@
       coords.style.top = `${y}px`;
       coords.textContent = `X: ${x} | Y: ${y}`;
 
-      const offsetX = x + 130 > window.innerWidth ? '-115%' : '26px';
-      const offsetY = y + 60 > window.innerHeight ? '-135%' : '26px';
+      const offsetX = x + 135 > window.innerWidth ? '-115%' : '30px';
+      const offsetY = y + 65 > window.innerHeight ? '-135%' : '32px';
       coords.style.transform = `translate(${offsetX}, ${offsetY})`;
     });
 
@@ -446,7 +447,7 @@
         octx.stroke();
 
         // YR monogram in display font
-        const fontSize = Math.round(radius * 0.78);
+        const fontSize = Math.round(radius * 0.84);
         octx.font = `800 ${fontSize}px 'Unbounded', sans-serif`;
         octx.textAlign = 'center';
         octx.textBaseline = 'middle';
@@ -497,15 +498,17 @@
 
             if (a < 18) continue;
 
-            // Dense fine grains on core, misty sand falloff on halo
-            const prob = (a > 190 ? 0.52 : (a / 255) * 0.34) * densityScale;
-            if (Math.random() > prob) continue;
-
             const isCore = r > 225 && g > 210 && b > 225;
-            const palette = isCore ? CORE_COLORS : RING_COLORS;
+
+            // High crisp density for YR letters, misty sand falloff on ring & halo
+            const baseProb = isCore ? 0.94 : (a > 190 ? 0.58 : (a / 255) * 0.34);
+            if (Math.random() > baseProb * densityScale) continue;
+
+            const palette = isCore ? ['#FFFFFF', '#F7F3FF', '#EDE4FF'] : RING_COLORS;
             const color = palette[Math.floor(Math.random() * palette.length)];
-            const jx = x + (Math.random() - 0.5) * 2.2;
-            const jy = y + (Math.random() - 0.5) * 2.2;
+            const jitter = isCore ? 0.7 : 2.3;
+            const jx = x + (Math.random() - 0.5) * jitter;
+            const jy = y + (Math.random() - 0.5) * jitter;
 
             const p = {
               tx: jx,
@@ -514,15 +517,16 @@
               y: jy,
               vx: 0,
               vy: 0,
-              size: isCore ? (Math.random() < 0.78 ? 1.1 : 1.55) : (Math.random() < 0.82 ? 0.95 : 1.4),
-              baseAlpha: isCore ? (0.55 + Math.random() * 0.4) : (0.3 + Math.random() * 0.55),
+              size: isCore ? (Math.random() < 0.7 ? 1.35 : 1.8) : (Math.random() < 0.82 ? 0.95 : 1.4),
+              baseAlpha: isCore ? (0.85 + Math.random() * 0.15) : (0.28 + Math.random() * 0.5),
               color,
               phase: Math.random() * Math.PI * 2,
               driftSpeed: 0.7 + Math.random() * 1.4,
               // Lighter, floatier return physics (no stiff magnetic snap)
-              spring: 0.008 + Math.random() * 0.011,
-              damping: 0.92 + Math.random() * 0.032,
-              windSensitivity: 0.6 + Math.random() * 1.1,
+              spring: isCore ? (0.015 + Math.random() * 0.01) : (0.008 + Math.random() * 0.011),
+              damping: 0.92 + Math.random() * 0.03,
+              turbAmp: isCore ? 0.6 : 2.3,
+              windSensitivity: isCore ? (0.14 + Math.random() * 0.18) : (0.75 + Math.random() * 1.15),
             };
 
             if (scatterOnStart) {
@@ -543,7 +547,7 @@
             vx: 0.5 + layer * 1.9,
             vy: (Math.random() - 0.5) * 0.45 - 0.12,
             size: layer > 0.75 ? 1.45 : (layer > 0.35 ? 1.1 : 0.85),
-            alpha: 0.08 + layer * 0.34,
+            alpha: 0.05 + layer * 0.2,
             color: Math.random() < 0.65 ? '#B89CFF' : (Math.random() < 0.5 ? '#E5DAFF' : '#8A8A99'),
             phase: Math.random() * Math.PI * 2,
             waveAmp: 0.15 + Math.random() * 0.45,
@@ -612,8 +616,8 @@
           const p = particles[i];
 
           // Airy flow-field turbulence + passing desert wind gust
-          const turbX = Math.sin(time * p.driftSpeed + p.phase + p.ty * 0.028) * 2.4;
-          const turbY = Math.cos(time * p.driftSpeed * 0.85 + p.phase + p.tx * 0.028) * 2.0;
+          const turbX = Math.sin(time * p.driftSpeed + p.phase + p.ty * 0.028) * p.turbAmp;
+          const turbY = Math.cos(time * p.driftSpeed * 0.85 + p.phase + p.tx * 0.028) * (p.turbAmp * 0.85);
           const targetX = p.tx + parallaxX + turbX;
           const targetY = p.ty + parallaxY + turbY;
 
@@ -623,7 +627,7 @@
           p.vx += (targetX - p.x) * p.spring + curlX + gustWave * p.windSensitivity * 0.45;
           p.vy += (targetY - p.y) * p.spring + curlY;
 
-          // Soft airy cursor breeze (smooth quadratic falloff, swirl + wake)
+          // Balanced 360-degree airy cursor breeze
           let heat = 0;
           if (pointer.active) {
             const dx = p.x - pointer.x;
@@ -632,12 +636,12 @@
             if (distSq < interactRadiusSq && distSq > 0.01) {
               const dist = Math.sqrt(distSq);
               const lin = 1 - dist / interactRadius;
-              const force = lin * lin;
+              const force = Math.pow(lin, 1.35);
               const nx = dx / dist;
               const ny = dy / dist;
 
-              p.vx += nx * force * 1.85 - ny * force * 2.1 + pointer.vx * lin * 0.26;
-              p.vy += ny * force * 1.85 + nx * force * 2.1 + pointer.vy * lin * 0.26;
+              p.vx += nx * force * 3.1 - ny * force * 0.75 + pointer.vx * lin * 0.14;
+              p.vy += ny * force * 3.1 + nx * force * 0.75 + pointer.vy * lin * 0.14;
               heat = lin;
             }
           }
@@ -662,20 +666,31 @@
         animId = requestAnimationFrame(render);
       }
 
-      card.addEventListener('pointermove', (e) => {
+      window.addEventListener('pointermove', (e) => {
         const rect = card.getBoundingClientRect();
         const nx = e.clientX - rect.left;
         const ny = e.clientY - rect.top;
+        const margin = 100;
+        const inside = nx >= -margin && nx <= rect.width + margin && ny >= -margin && ny <= rect.height + margin;
+
+        if (!inside) {
+          pointer.active = false;
+          return;
+        }
+
         if (pointer.active) {
           pointer.vx = Math.max(-25, Math.min(25, nx - pointer.x));
           pointer.vy = Math.max(-25, Math.min(25, ny - pointer.y));
+        } else {
+          pointer.vx = 0;
+          pointer.vy = 0;
         }
         pointer.x = nx;
         pointer.y = ny;
         pointer.active = true;
       });
 
-      card.addEventListener('pointerleave', () => {
+      document.addEventListener('mouseleave', () => {
         pointer.active = false;
       });
 
