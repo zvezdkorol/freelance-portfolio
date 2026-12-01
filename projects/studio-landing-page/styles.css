@@ -1,0 +1,253 @@
+/* ==========================================================================
+   KOVA® Studio — Custom Typography, Architectural Grid & Scroll Animations
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #070709;
+  --bg-surface: #0e0e12;
+  --bg-elevated: #15151b;
+  --ink-primary: #f4f3ee;
+  --ink-muted: #8e8e98;
+  --ink-subtle: #55555f;
+  --accent-volt: #d4ff33;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --scroll-progress: 0;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--accent-volt);
+    color: #070709;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Font Families */
+.font-display {
+  font-family: 'Syne', sans-serif;
+}
+
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Subtle Film Grain Texture Overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Subtle Architectural Background Grid */
+.bg-studio-grid {
+  background-size: 96px 96px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
+
+/* Top Scroll Progress Bar */
+.scroll-progress-bar {
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress));
+  will-change: transform;
+}
+
+/* Masked Hero Line Reveal */
+.line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+.line-mask-inner {
+  display: inline-block;
+  transform: translateY(112%);
+  opacity: 0;
+  animation: heroReveal 1.05s var(--ease-expo) forwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes heroReveal {
+  0% {
+    transform: translateY(112%) skewY(2deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) skewY(0deg);
+    opacity: 1;
+  }
+}
+
+/* Scroll-Triggered Reveals */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 0.9s var(--ease-expo),
+    transform 0.9s var(--ease-expo);
+  transition-delay: var(--delay, 0ms);
+  will-change: opacity, transform;
+}
+
+[data-reveal="fade"] {
+  transform: translateY(14px);
+}
+
+[data-reveal="clip"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(10% 0 10% 0 round 12px);
+  transition:
+    clip-path 1.1s var(--ease-expo),
+    transform 1.1s var(--ease-expo);
+  transition-delay: var(--delay, 0ms);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal="clip"].is-visible {
+  clip-path: inset(0% 0 0% 0 round 12px);
+}
+
+/* Smooth Image Zoom Inside Portfolio Cards */
+.work-card-media img {
+  transition: transform 1.1s var(--ease-expo), filter 0.7s ease;
+  will-change: transform;
+}
+
+.work-card:hover .work-card-media img {
+  transform: scale(1.045);
+}
+
+/* Cursor Glow Follow Effect */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(212, 255, 51, 0.08),
+    transparent 45%
+  );
+  z-index: 1;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Infinite Kinetic Marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Custom Button Magnetic Pill Underline */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--accent-volt);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s var(--ease-expo);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #23232c;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a48;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .line-mask-inner,
+  [data-reveal],
+  [data-reveal="clip"] {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+  }
+}

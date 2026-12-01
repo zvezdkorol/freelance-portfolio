@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KOVA® — Digital Architecture &amp; Motion Studio</title>
+    <meta
+      name="description"
+      content="Dark-mode design & engineering studio crafting brand systems, spatial interfaces, and kinetic web experiences."
+    />
+
+    <!-- Custom Editorial & Technical Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS v4 Browser CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body class="bg-[#070709] text-[#f4f3ee] selection:bg-[#d4ff33] selection:text-[#070709] relative">
+    <!-- Subtle Film Grain Overlay -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Top Scroll Progress Hairline -->
+    <div class="fixed top-0 left-0 right-0 z-50 h-[2px] bg-white/[0.04] pointer-events-none">
+      <div class="scroll-progress-bar h-full w-full bg-[#d4ff33]"></div>
+    </div>
+
+    <!-- Sticky Architectural Header -->
+    <header
+      id="site-header"
+      class="fixed top-0 left-0 right-0 z-40 border-b border-transparent transition-colors duration-300"
+    >
+      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+        <!-- Brand Mark -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <span
+            class="w-2.5 h-2.5 rounded-full bg-[#d4ff33] shadow-[0_0_12px_rgba(212,255,51,0.7)] transition-transform duration-300 group-hover:scale-125"
+          ></span>
+          <span class="font-display text-lg font-bold tracking-[-0.03em] text-[#f4f3ee]">
+            KOVA<sup class="text-[10px] font-mono-tech text-[#8e8e98] ml-0.5">®</sup>
+          </span>
+        </a>
+
+        <!-- Center Telemetry (Desktop) -->
+        <div class="hidden xl:flex items-center gap-3 text-xs font-mono-tech text-[#8e8e98] tracking-wider">
+          <span id="studio-clock">BER 12:00:00</span>
+          <span class="text-white/20">/</span>
+          <span class="flex items-center gap-1.5 text-[#f4f3ee]/80">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            Q4 BOOKING OPEN
+          </span>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[#8e8e98]">
+          <a href="#work" class="nav-link hover:text-[#f4f3ee] transition-colors">Work</a>
+          <a href="#capabilities" class="nav-link hover:text-[#f4f3ee] transition-colors">Capabilities</a>
+          <a href="#studio" class="nav-link hover:text-[#f4f3ee] transition-colors">Studio</a>
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#f4f3ee] text-[#070709] font-semibold text-xs uppercase tracking-wider hover:bg-[#d4ff33] transition-colors duration-300"
+          >
+            Start Project
+            <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/15 text-[#f4f3ee] hover:border-[#d4ff33] transition-colors"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <line x1="4" y1="8" x2="20" y2="8" />
+            <line x1="4" y1="16" x2="20" y2="16" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Fullscreen Navigation Drawer -->
+    <div
+      id="mobile-drawer"
+      class="hidden fixed inset-0 z-30 bg-[#070709]/98 backdrop-blur-2xl pt-28 px-6 pb-10 flex-col justify-between md:hidden"
+    >
+      <div class="flex flex-col gap-6">
+        <span class="font-mono-tech text-xs uppercase tracking-widest text-[#8e8e98]">Navigation</span>
+        <a href="#work" class="mobile-nav-link font-display text-4xl font-bold text-[#f4f3ee] hover:text-[#d4ff33]">
+          Selected Work
+        </a>
+        <a
+          href="#capabilities"
+          class="mobile-nav-link font-display text-4xl font-bold text-[#f4f3ee] hover:text-[#d4ff33]"
+        >
+          Capabilities
+        </a>
+        <a href="#studio" class="mobile-nav-link font-display text-4xl font-bold text-[#f4f3ee] hover:text-[#d4ff33]">
+          Studio &amp; Ethos
+        </a>
+        <a href="#contact" class="mobile-nav-link font-display text-4xl font-bold text-[#d4ff33]">
+          Start a Project ↗
+        </a>
+      </div>
+      <div class="border-t border-white/10 pt-6 flex items-center justify-between text-xs font-mono-tech text-[#8e8e98]">
+        <span>BERLIN · ZÜRICH · REMOTE</span>
+        <span>hello@kova.studio</span>
+      </div>
+    </div>
+
+    <main id="top" class="bg-studio-grid">
+      <!-- ================================================================
+           HERO SECTION (12-Column Responsive Editorial Grid)
+           ================================================================ -->
+      <section class="relative pt-32 sm:pt-40 pb-16 sm:pb-24 border-b border-white/[0.08]">
+        <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <!-- Meta Row -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center mb-8 sm:mb-12">
+            <div class="md:col-span-6 flex items-center gap-3">
+              <span
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] text-[11px] font-mono-tech uppercase tracking-widest text-[#f4f3ee]/80"
+              >
+                <span class="w-1.5 h-1.5 rounded-full bg-[#d4ff33]"></span>
+                Independent Design Practice
+              </span>
+              <span class="hidden sm:inline text-[11px] font-mono-tech uppercase tracking-widest text-[#8e8e98]">
+                Est. 2020
+              </span>
+            </div>
+            <div class="md:col-span-6 md:text-right text-[11px] font-mono-tech uppercase tracking-widest text-[#8e8e98]">
+              UI/UX · Brand Systems · Design Engineering
+            </div>
+          </div>
+
+          <!-- Monumental Custom Display Typography -->
+          <h1
+            class="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.88] text-[clamp(2rem,8vw,8.5rem)] text-[#f4f3ee]"
+          >
+            <span class="line-mask">
+              <span class="line-mask-inner" style="--reveal-delay: 80ms">WE SHAPE</span>
+            </span>
+            <span class="line-mask">
+              <span class="line-mask-inner" style="--reveal-delay: 200ms">
+                <span class="font-editorial italic font-normal lowercase tracking-[-0.02em] text-[#d4ff33] pr-2 sm:pr-4">
+                  kinetic
+                </span>
+                DIGITAL
+              </span>
+            </span>
+            <span class="line-mask">
+              <span class="line-mask-inner" style="--reveal-delay: 320ms">MONOLITHS</span>
+            </span>
+          </h1>
+
+          <!-- Hero Subgrid: Manifesto + Scroll Prompt -->
+          <div class="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div class="lg:col-span-5 flex items-center gap-4">
+              <a
+                href="#work"
+                class="group inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-[#d4ff33] text-[#070709] font-semibold text-sm tracking-tight hover:bg-[#f4f3ee] transition-colors duration-300"
+              >
+                Explore Selected Work
+                <span class="inline-block transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
+              </a>
+              <a
+                href="#contact"
+                class="inline-flex items-center px-5 py-3.5 rounded-full border border-white/15 text-sm font-medium text-[#f4f3ee] hover:border-white/40 transition-colors"
+              >
+                Book Intro Call
+              </a>
+            </div>
+
+            <div class="lg:col-span-7 lg:pl-12">
+              <p class="text-base sm:text-xl text-[#8e8e98] leading-relaxed max-w-2xl">
+                KOVA® is a multidisciplinary studio building
+                <span class="text-[#f4f3ee]">high-contrast digital flagships</span>, modular design systems, and
+                scroll-choreographed web architectures for ambitious technology and culture brands.
+              </p>
+            </div>
+          </div>
+
+          <!-- Hero Featured Visual Frame with Scroll Parallax -->
+          <div class="mt-12 sm:mt-16 relative rounded-2xl border border-white/10 bg-[#0e0e12] overflow-hidden">
+            <div class="aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden">
+              <img
+                src="./assets/work-monolith.jpg"
+                alt="Sculptural obsidian and glass digital monolith render"
+                data-parallax="-0.07"
+                class="w-full h-[118%] -mt-[4%] object-cover object-center opacity-90"
+              />
+            </div>
+
+            <!-- Floating Spec HUD Overlay -->
+            <div
+              class="absolute inset-x-0 bottom-0 p-5 sm:p-8 bg-gradient-to-t from-[#070709] via-[#070709]/70 to-transparent flex flex-col sm:flex-row sm:items-end justify-between gap-4"
+            >
+              <div>
+                <span class="font-mono-tech text-[11px] uppercase tracking-widest text-[#d4ff33]">
+                  Featured Release · 2026
+                </span>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-[#f4f3ee] mt-1">
+                  Aether Spatial Operating System
+                </h2>
+              </div>
+              <button
+                type="button"
+                data-case="aether"
+                class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-black/50 backdrop-blur-md text-xs font-mono-tech uppercase tracking-wider text-[#f4f3ee] hover:border-[#d4ff33] hover:text-[#d4ff33] transition-colors cursor-pointer"
+              >
+                Inspect Case Study <span>↗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           KINETIC MARQUEE BAND
+           ================================================================ -->
+      <section class="border-b border-white/[0.08] bg-[#0a0a0d] py-5 overflow-hidden marquee-wrapper" aria-label="Studio disciplines">
+        <div class="marquee-track flex items-center gap-10 font-mono-tech text-xs sm:text-sm uppercase tracking-[0.2em] text-[#8e8e98]">
+          <span>Brand Architecture</span>
+          <span class="text-[#d4ff33]">✦</span>
+          <span>Spatial Interfaces</span>
+          <span class="text-[#d4ff33]">✦</span>
+          <span>Tailwind Design Systems</span>
+          <span class="text-[#d4ff33]">✦</span>
+          <span>Motion Direction</span>
+          <span class="text-[#d4ff33]">✦</span>
+          <span>Creative Engineering</span>
+          <span class="text-[#d4ff33]">✦</span>
+          <span>Editorial Typography</span>
+          <span class="text-[#d4ff33]">✦</span>
+          <!-- Duplicated seamlessly for infinite loop -->
+          <span>Brand Architecture</span>
+          <span class="text-[#d4ff33]">✦</span>
+          <span>Spatial Interfaces</span>
+          <span class="text-[#d4ff33]">✦</span>
+          <span>Tailwind Design Systems</span>
+          <span class="text-[#d4ff33]">✦</span>
+          <span>Motion Direction</span>
+          <span class="text-[#d4ff33]">✦</span>
+          <span>Creative Engineering</span>
+          <span class="text-[#d4ff33]">✦</span>
+          <span>Editorial Typography</span>
+          <span class="text-[#d4ff33]">✦</span>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SELECTED WORKS (Responsive 12-Col Bento / Editorial Grid)
+           ================================================================ -->
+      <section id="work" class="py-20 sm:py-32 border-b border-white/[0.08]">
+        <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <!-- Section Header -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-14 sm:mb-20" data-reveal>
+            <div class="lg:col-span-8">
+              <span class="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#d4ff33] block mb-3">
+                01 / Selected Index
+              </span>
+              <h2 class="font-display font-bold text-4xl sm:text-6xl tracking-[-0.03em] leading-[0.95]">
+                Crafted for
+                <span class="font-editorial italic font-normal text-[#f4f3ee]/85">category</span>
+                leaders.
+              </h2>
+            </div>
+            <div class="lg:col-span-4 lg:text-right">
+              <p class="text-sm text-[#8e8e98] leading-relaxed">
+                Click any project card to inspect deliverables, architecture, and measured impact.
+              </p>
+            </div>
+          </div>
+
+          <!-- Responsive Grid: 1 col mobile, 12 col desktop -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8">
+            <!-- Card 01: Full-width Asymmetric Feature (7 + 5) -->
+            <article
+              data-case="aether"
+              data-reveal
+              class="work-card spotlight-card md:col-span-12 rounded-2xl border border-white/[0.09] bg-[#0e0e12] hover:border-white/25 transition-colors duration-300 cursor-pointer group"
+            >
+              <div class="grid grid-cols-1 lg:grid-cols-12">
+                <div class="lg:col-span-7 work-card-media overflow-hidden rounded-t-2xl lg:rounded-l-2xl lg:rounded-tr-none">
+                  <img
+                    src="./assets/work-monolith.jpg"
+                    alt="Aether Spatial OS 3D monolith visual"
+                    class="w-full h-72 sm:h-96 lg:h-[460px] object-cover"
+                  />
+                </div>
+                <div class="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between relative z-10">
+                  <div>
+                    <div class="flex items-center justify-between text-xs font-mono-tech text-[#8e8e98] mb-6">
+                      <span>01 / SPATIAL OS</span>
+                      <span>2026</span>
+                    </div>
+                    <h3 class="font-display text-3xl sm:text-4xl font-bold tracking-tight group-hover:text-[#d4ff33] transition-colors">
+                      Aether Spatial OS
+                    </h3>
+                    <p class="mt-4 text-sm sm:text-base text-[#8e8e98] leading-relaxed">
+                      Design system, variable typography engine, and interactive WebGL launch flagship for a next-gen
+                      spatial computing platform.
+                    </p>
+                  </div>
+                  <div class="mt-8 pt-6 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex flex-wrap gap-2">
+                      <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono-tech text-[#f4f3ee]/80">
+                        Design System
+                      </span>
+                      <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono-tech text-[#f4f3ee]/80">
+                        Motion
+                      </span>
+                    </div>
+                    <span class="text-xs font-mono-tech uppercase tracking-wider text-[#d4ff33]">
+                      View Case ↗
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 02: Left 6 Columns -->
+            <article
+              data-case="sonic"
+              data-reveal
+              style="--delay: 80ms"
+              class="work-card spotlight-card md:col-span-6 rounded-2xl border border-white/[0.09] bg-[#0e0e12] hover:border-white/25 transition-colors duration-300 cursor-pointer group flex flex-col justify-between"
+            >
+              <div class="work-card-media overflow-hidden rounded-t-2xl" data-reveal="clip">
+                <img
+                  src="./assets/work-hardware.jpg"
+                  alt="Sonic Labs MK-II dark matte modular audio hardware"
+                  class="w-full h-72 sm:h-80 object-cover"
+                />
+              </div>
+              <div class="p-7 sm:p-9 relative z-10">
+                <div class="flex items-center justify-between text-xs font-mono-tech text-[#8e8e98] mb-4">
+                  <span>02 / HARDWARE UI</span>
+                  <span>2026</span>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold tracking-tight group-hover:text-[#d4ff33] transition-colors">
+                  Sonic Labs MK-II
+                </h3>
+                <p class="mt-3 text-sm text-[#8e8e98] leading-relaxed">
+                  Tactile dark-room hardware interface and audio-reactive product launch platform.
+                </p>
+                <div class="mt-6 pt-5 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono-tech">
+                  <span class="text-[#f4f3ee]/70">Product Direction · E-Commerce</span>
+                  <span class="text-[#d4ff33]">View ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 03: Right 6 Columns -->
+            <article
+              data-case="kunsthalle"
+              data-reveal
+              style="--delay: 160ms"
+              class="work-card spotlight-card md:col-span-6 rounded-2xl border border-white/[0.09] bg-[#0e0e12] hover:border-white/25 transition-colors duration-300 cursor-pointer group flex flex-col justify-between"
+            >
+              <div class="work-card-media overflow-hidden rounded-t-2xl" data-reveal="clip">
+                <img
+                  src="./assets/work-spatial.jpg"
+                  alt="Kunsthalle Nord architectural concrete gallery with light beam"
+                  class="w-full h-72 sm:h-80 object-cover"
+                />
+              </div>
+              <div class="p-7 sm:p-9 relative z-10">
+                <div class="flex items-center justify-between text-xs font-mono-tech text-[#8e8e98] mb-4">
+                  <span>03 / CULTURAL</span>
+                  <span>2025</span>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold tracking-tight group-hover:text-[#d4ff33] transition-colors">
+                  Kunsthalle Nord
+                </h3>
+                <p class="mt-3 text-sm text-[#8e8e98] leading-relaxed">
+                  Swiss-grid digital exhibition archive, volumetric light identity, and seamless mobile ticketing.
+                </p>
+                <div class="mt-6 pt-5 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono-tech">
+                  <span class="text-[#f4f3ee]/70">Editorial Grid · Wayfinding</span>
+                  <span class="text-[#d4ff33]">View ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 04: Generative Typography & Grid Banner (12 Columns) -->
+            <article
+              data-case="verve"
+              data-reveal
+              class="work-card spotlight-card md:col-span-12 rounded-2xl border border-white/[0.09] bg-gradient-to-br from-[#121218] via-[#0b0b0f] to-[#070709] hover:border-[#d4ff33]/40 transition-colors duration-300 cursor-pointer group p-7 sm:p-10"
+            >
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                <div class="lg:col-span-7">
+                  <div class="flex items-center gap-4 text-xs font-mono-tech text-[#8e8e98] mb-4">
+                    <span>04 / PROTOCOL IDENTITY</span>
+                    <span>·</span>
+                    <span>2025</span>
+                  </div>
+                  <h3 class="font-display text-3xl sm:text-5xl font-bold tracking-tight group-hover:text-[#d4ff33] transition-colors">
+                    Verve Protocol
+                    <span class="font-editorial italic font-normal text-[#f4f3ee]/70 text-3xl sm:text-5xl ml-2">
+                      v3.0
+                    </span>
+                  </h3>
+                  <p class="mt-4 text-sm sm:text-base text-[#8e8e98] max-w-xl leading-relaxed">
+                    High-contrast monospace design tokens, interactive developer documentation, and zero-bloat Tailwind
+                    component architecture.
+                  </p>
+                </div>
+
+                <!-- Built-in Responsive Micro-Grid Graphic -->
+                <div class="lg:col-span-5 grid grid-cols-3 gap-2.5 font-mono-tech text-[11px]">
+                  <div class="p-4 rounded-xl border border-white/10 bg-black/40">
+                    <span class="text-[#8e8e98] block">FPS</span>
+                    <span class="text-lg font-bold text-[#d4ff33]">120</span>
+                  </div>
+                  <div class="p-4 rounded-xl border border-white/10 bg-black/40">
+                    <span class="text-[#8e8e98] block">BUNDLE</span>
+                    <span class="text-lg font-bold text-[#f4f3ee]">14kb</span>
+                  </div>
+                  <div class="p-4 rounded-xl border border-white/10 bg-black/40 flex flex-col justify-between">
+                    <span class="text-[#8e8e98] block">AWARD</span>
+                    <span class="text-xs font-bold text-[#f4f3ee]">FWA SOTD ↗</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           CAPABILITIES & DISCIPLINES (Responsive 4-Col Hairline Grid)
+           ================================================================ -->
+      <section id="capabilities" class="py-20 sm:py-32 border-b border-white/[0.08]">
+        <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-14 sm:mb-16" data-reveal>
+            <div class="lg:col-span-7">
+              <span class="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#d4ff33] block mb-3">
+                02 / Capabilities
+              </span>
+              <h2 class="font-display font-bold text-4xl sm:text-6xl tracking-[-0.03em] leading-[0.95]">
+                Precision from
+                <span class="font-editorial italic font-normal text-[#f4f3ee]/85">concept</span>
+                to code.
+              </h2>
+            </div>
+            <div class="lg:col-span-5">
+              <p class="text-sm sm:text-base text-[#8e8e98] leading-relaxed">
+                We operate as a tight senior unit—bridging art direction, interface architecture, and production
+                front-end engineering without handoff loss.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4-Column Hairline Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-white/[0.09]">
+            <!-- Discipline 1 -->
+            <div
+              data-reveal
+              style="--delay: 0ms"
+              class="spotlight-card p-7 sm:p-8 border-r border-b border-white/[0.09] bg-[#09090c] hover:bg-[#0e0e14] transition-colors"
+            >
+              <span class="font-mono-tech text-xs text-[#d4ff33] block mb-8">01</span>
+              <h3 class="font-display text-xl font-bold mb-3">Brand &amp; Art Direction</h3>
+              <p class="text-sm text-[#8e8e98] leading-relaxed mb-6">
+                Visual identities engineered to stand out in dark-first digital environments.
+              </p>
+              <ul class="space-y-2 text-xs font-mono-tech text-[#f4f3ee]/70">
+                <li>— Custom Type Systems</li>
+                <li>— Editorial Guidelines</li>
+                <li>— 3D &amp; Visual Language</li>
+              </ul>
+            </div>
+
+            <!-- Discipline 2 -->
+            <div
+              data-reveal
+              style="--delay: 80ms"
+              class="spotlight-card p-7 sm:p-8 border-r border-b border-white/[0.09] bg-[#09090c] hover:bg-[#0e0e14] transition-colors"
+            >
+              <span class="font-mono-tech text-xs text-[#d4ff33] block mb-8">02</span>
+              <h3 class="font-display text-xl font-bold mb-3">UI/UX &amp; Design Systems</h3>
+              <p class="text-sm text-[#8e8e98] leading-relaxed mb-6">
+                Scalable multi-breakpoint token libraries and high-clarity product interfaces.
+              </p>
+              <ul class="space-y-2 text-xs font-mono-tech text-[#f4f3ee]/70">
+                <li>— Responsive Grid Systems</li>
+                <li>— Component Architecture</li>
+                <li>— Interactive Prototyping</li>
+              </ul>
+            </div>
+
+            <!-- Discipline 3 -->
+            <div
+              data-reveal
+              style="--delay: 160ms"
+              class="spotlight-card p-7 sm:p-8 border-r border-b border-white/[0.09] bg-[#09090c] hover:bg-[#0e0e14] transition-colors"
+            >
+              <span class="font-mono-tech text-xs text-[#d4ff33] block mb-8">03</span>
+              <h3 class="font-display text-xl font-bold mb-3">Creative Engineering</h3>
+              <p class="text-sm text-[#8e8e98] leading-relaxed mb-6">
+                Semantic HTML, Tailwind CSS, and GPU-accelerated scroll interactions built for speed.
+              </p>
+              <ul class="space-y-2 text-xs font-mono-tech text-[#f4f3ee]/70">
+                <li>— HTML / Tailwind / JS</li>
+                <li>— Scroll Choreography</li>
+                <li>— Core Web Vitals 99+</li>
+              </ul>
+            </div>
+
+            <!-- Discipline 4 -->
+            <div
+              data-reveal
+              style="--delay: 240ms"
+              class="spotlight-card p-7 sm:p-8 border-r border-b border-white/[0.09] bg-[#09090c] hover:bg-[#0e0e14] transition-colors"
+            >
+              <span class="font-mono-tech text-xs text-[#d4ff33] block mb-8">04</span>
+              <h3 class="font-display text-xl font-bold mb-3">Motion &amp; Interaction</h3>
+              <p class="text-sm text-[#8e8e98] leading-relaxed mb-6">
+                Purposeful kinetic transitions that guide attention and elevate tactile feedback.
+              </p>
+              <ul class="space-y-2 text-xs font-mono-tech text-[#f4f3ee]/70">
+                <li>— Micro-Interactions</li>
+                <li>— Kinetic Typography</li>
+                <li>— Reduced-Motion Safe</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           STUDIO ETHOS & ANIMATED METRICS (12-Col Asymmetric Split)
+           ================================================================ -->
+      <section id="studio" class="py-20 sm:py-32 border-b border-white/[0.08]">
+        <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div class="lg:col-span-6" data-reveal>
+              <span class="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#d4ff33] block mb-4">
+                03 / Studio Ethos
+              </span>
+              <blockquote class="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06]">
+                “Good design whispers.
+                <span class="font-editorial italic font-normal text-[#d4ff33]">Great architecture</span>
+                makes the user feel the weight of every pixel.”
+              </blockquote>
+              <p class="mt-6 text-base text-[#8e8e98] leading-relaxed max-w-xl">
+                Founded between Berlin and Zürich, KOVA® partners with founders, labs, and cultural institutions at
+                inflection points—turning complex ideas into unmistakable digital presence.
+              </p>
+            </div>
+
+            <!-- Animated KPI Grid -->
+            <div class="lg:col-span-6 grid grid-cols-2 gap-3.5 sm:gap-6">
+              <div
+                data-reveal
+                style="--delay: 0ms"
+                class="p-5 sm:p-8 rounded-2xl border border-white/[0.09] bg-[#0e0e12]"
+              >
+                <div
+                  class="font-display text-3xl sm:text-5xl font-extrabold text-[#f4f3ee]"
+                  data-count="48"
+                  data-suffix="+"
+                >
+                  0+
+                </div>
+                <div class="mt-2 text-xs font-mono-tech uppercase tracking-wider text-[#8e8e98]">
+                  Flagship Launches
+                </div>
+              </div>
+
+              <div
+                data-reveal
+                style="--delay: 80ms"
+                class="p-5 sm:p-8 rounded-2xl border border-white/[0.09] bg-[#0e0e12]"
+              >
+                <div
+                  class="font-display text-3xl sm:text-5xl font-extrabold text-[#d4ff33]"
+                  data-count="99.4"
+                  data-decimals="1"
+                >
+                  0.0
+                </div>
+                <div class="mt-2 text-xs font-mono-tech uppercase tracking-wider text-[#8e8e98]">
+                  Avg. Lighthouse
+                </div>
+              </div>
+
+              <div
+                data-reveal
+                style="--delay: 160ms"
+                class="p-5 sm:p-8 rounded-2xl border border-white/[0.09] bg-[#0e0e12]"
+              >
+                <div
+                  class="font-display text-3xl sm:text-5xl font-extrabold text-[#f4f3ee]"
+                  data-count="14"
+                >
+                  0
+                </div>
+                <div class="mt-2 text-xs font-mono-tech uppercase tracking-wider text-[#8e8e98]">
+                  International Awards
+                </div>
+              </div>
+
+              <div
+                data-reveal
+                style="--delay: 240ms"
+                class="p-5 sm:p-8 rounded-2xl border border-white/[0.09] bg-[#0e0e12]"
+              >
+                <div
+                  class="font-display text-3xl sm:text-5xl font-extrabold text-[#f4f3ee]"
+                  data-count="6"
+                  data-suffix=" YRS"
+                >
+                  0 YRS
+                </div>
+                <div class="mt-2 text-xs font-mono-tech uppercase tracking-wider text-[#8e8e98]">
+                  Independent Craft
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           CONTACT & FOOTER CTA
+           ================================================================ -->
+      <footer id="contact" class="pt-20 sm:pt-32 pb-12 bg-[#070709]">
+        <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-20 border-b border-white/[0.08]" data-reveal>
+            <div class="lg:col-span-7">
+              <span class="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#d4ff33] block mb-4">
+                04 / Initiate Collaboration
+              </span>
+              <h2 class="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.9] text-[clamp(1.9rem,6.5vw,5.8rem)]">
+                LET’S BUILD<br />
+                SOMETHING
+                <span class="font-editorial italic font-normal lowercase text-[#d4ff33]">timeless</span>
+              </h2>
+            </div>
+
+            <!-- Interactive Scope Configurator & Direct Email -->
+            <div class="lg:col-span-5 flex flex-col justify-between gap-8">
+              <div>
+                <p class="text-xs font-mono-tech uppercase tracking-wider text-[#8e8e98] mb-3">
+                  Select Project Scope
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    data-scope="Brand Identity"
+                    class="px-3.5 py-2 rounded-full border border-white/10 bg-white/[0.03] text-xs font-medium text-[#f4f3ee]/80 hover:border-white/30 transition-colors cursor-pointer"
+                  >
+                    Brand Identity
+                  </button>
+                  <button
+                    type="button"
+                    data-scope="UI/UX System"
+                    class="px-3.5 py-2 rounded-full border border-white/10 bg-white/[0.03] text-xs font-medium text-[#f4f3ee]/80 hover:border-white/30 transition-colors cursor-pointer"
+                  >
+                    UI/UX System
+                  </button>
+                  <button
+                    type="button"
+                    data-scope="Landing Page"
+                    class="px-3.5 py-2 rounded-full border border-white/10 bg-white/[0.03] text-xs font-medium text-[#f4f3ee]/80 hover:border-white/30 transition-colors cursor-pointer"
+                  >
+                    Landing Page
+                  </button>
+                  <button
+                    type="button"
+                    data-scope="Motion & WebGL"
+                    class="px-3.5 py-2 rounded-full border border-white/10 bg-white/[0.03] text-xs font-medium text-[#f4f3ee]/80 hover:border-white/30 transition-colors cursor-pointer"
+                  >
+                    Motion &amp; WebGL
+                  </button>
+                </div>
+                <p id="selected-scope-label" class="mt-3 text-xs font-mono-tech text-[#8e8e98]">
+                  Select disciplines above to tailor your brief
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4">
+                <a
+                  href="mailto:hello@kova.studio?subject=Project%20Inquiry%20%E2%80%94%20KOVA%20Studio"
+                  class="inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-[#f4f3ee] text-[#070709] font-semibold text-sm hover:bg-[#d4ff33] transition-colors"
+                >
+                  hello@kova.studio <span>↗</span>
+                </a>
+                <button
+                  id="copy-email-btn"
+                  type="button"
+                  class="px-5 py-3.5 rounded-full border border-white/15 text-xs font-mono-tech uppercase tracking-wider text-[#f4f3ee] hover:border-[#d4ff33] hover:text-[#d4ff33] transition-colors cursor-pointer"
+                >
+                  Copy Email
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Bar -->
+          <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono-tech text-[#8e8e98]">
+            <div>© 2026 KOVA® STUDIO. ALL RIGHTS RESERVED.</div>
+            <div class="flex items-center gap-6">
+              <a href="#top" class="hover:text-[#f4f3ee] transition-colors">BACK TO TOP ↑</a>
+              <span class="text-white/20">·</span>
+              <span>BERLIN / ZÜRICH</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- ================================================================
+         INTERACTIVE CASE STUDY MODAL
+         ================================================================ -->
+    <div
+      id="case-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      class="hidden fixed inset-0 z-50 items-center justify-center p-4 sm:p-6"
+    >
+      <div id="case-modal-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-xl"></div>
+      <div
+        class="relative z-10 w-full max-w-3xl rounded-2xl border border-white/15 bg-[#0e0e12] overflow-hidden shadow-2xl"
+      >
+        <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+          <span id="modal-index" class="font-mono-tech text-xs text-[#d4ff33] tracking-widest">CASE 01</span>
+          <button
+            id="case-modal-close"
+            type="button"
+            aria-label="Close modal"
+            class="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-sm text-[#f4f3ee] hover:border-[#d4ff33] hover:text-[#d4ff33] transition-colors cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="aspect-[16/9] w-full bg-[#070709] overflow-hidden">
+          <img id="modal-image" src="" alt="" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6 sm:p-8">
+          <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-[#f4f3ee]"></h3>
+          <p id="modal-client" class="mt-1 text-xs font-mono-tech text-[#8e8e98]"></p>
+          <p id="modal-summary" class="mt-4 text-sm sm:text-base text-[#f4f3ee]/85 leading-relaxed"></p>
+          <div id="modal-deliverables" class="mt-5 flex flex-wrap gap-2"></div>
+          <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs font-mono-tech uppercase tracking-wider text-[#8e8e98]">Measured Impact</span>
+            <span id="modal-impact" class="text-sm font-semibold text-[#d4ff33]"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clipboard Toast Notification -->
+    <div
+      id="copy-toast"
+      class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-full bg-[#d4ff33] text-[#070709] font-mono-tech text-xs font-semibold shadow-lg opacity-0 translate-y-2 pointer-events-none transition-all duration-300"
+    >
+      Copied hello@kova.studio to clipboard
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
