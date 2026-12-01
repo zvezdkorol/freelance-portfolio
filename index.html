@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WEB TACTICS – Portfolio</title>
+  <title>Yehor Romanov — Designer &amp; Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    // Tailwind config – extend with custom colors
     tailwind.config = {
       theme: {
         extend: {
@@ -25,957 +27,270 @@
       },
     };
   </script>
+  <style>
+    body {
+      background-color: #050508;
+      color: #8A8A99;
+    }
+    .neon-ring {
+      box-shadow:
+        0 0 24px rgba(184, 156, 255, 0.7),
+        0 0 64px rgba(184, 156, 255, 0.35),
+        inset 0 0 24px rgba(184, 156, 255, 0.4);
+    }
+    .neon-card-glow {
+      background: radial-gradient(circle at 50% 55%, rgba(184, 156, 255, 0.2) 0%, rgba(13, 13, 20, 0.95) 65%);
+    }
+  </style>
 </head>
-<body class="bg-[#050508] text-[#8A8A99] font-body antialiased">
+<body class="bg-[#050508] text-[#8A8A99] font-body antialiased selection:bg-[#B89CFF] selection:text-[#050508]">
   <!-- Sticky Header -->
-  <header class="sticky top-0 z-10 bg-transparent backdrop-blur-sm py-4">
-    <div class="max-w-7xl mx-auto flex items-center justify-between px-4">
-      <div class="text-2xl font-display text-white tracking-wider">WEB TACTICS<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-      <nav class="text-sm uppercase tracking-widest text-[#B89CFF]">
-        <a href="#story" class="mr-6 hover:opacity-80">Our Story</a>
-        <a href="#values" class="mr-6 hover:opacity-80">What drives us</a>
-        <a href="#founder" class="mr-6 hover:opacity-80">Founder</a>
-        <a href="#contact" class="hover:opacity-80">Contact</a>
+  <header class="sticky top-0 z-20 bg-[#050508]/75 backdrop-blur-md border-b border-white/5 py-4">
+    <div class="max-w-6xl mx-auto flex items-center justify-between px-6">
+      <a href="#hero" class="text-sm md:text-base font-display font-bold text-white tracking-wider uppercase">
+        YEHOR ROMANOV
+      </a>
+      <nav class="hidden sm:flex items-center gap-6 text-[11px] font-mono uppercase tracking-[0.18em] text-[#8A8A99]">
+        <a href="#about" class="hover:text-[#B89CFF] transition">About</a>
+        <a href="#work" class="hover:text-[#B89CFF] transition">How I Work</a>
+        <a href="#projects" class="hover:text-[#B89CFF] transition">Projects</a>
+        <a href="#skills" class="hover:text-[#B89CFF] transition">Skills</a>
+        <a href="#contact" class="text-[#B89CFF] hover:text-white transition">Contact</a>
       </nav>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
+    </div>
   </header>
 
   <!-- HERO -->
-  <section class="py-24 bg-gradient-to-b from-gray-800 via-gray-900 to-gray-900" id="hero">
-    <div class="max-w-5xl mx-auto px-4 text-left">
-      <p class="text-sm text-[#8A8A99] mb-2" data-aos="fade-up">PORTFOLIO / 2026</p>
-      <h1 class="text-5xl md:text-6xl font-display font-bold text-white" data-aos="fade-up">DESIGN THAT</h1>
-      <h2 class="text-5xl md:text-6xl font-display font-bold text-[#B89CFF] mt-2" data-aos="fade-up" data-aos-delay="200">ACTUALLY WORKS</h2>
-      <p class="mt-6 text-lg text-[#8A8A99] max-w-2xl" data-aos="fade-up" data-aos-delay="400">I’m Yehor Romanov, a designer and developer. I design interfaces and build them myself, from idea to live site.</p>
-    <div class="mt-6 flex space-x-4" data-aos="fade-up" data-aos-delay="600">
-      <a href="#projects" class="inline-block bg-[#B89CFF] hover:bg-[#9a7bff] text-white py-2 px-4 rounded transition">View projects</a>
-      <a href="#contact" class="inline-block bg-transparent border border-[#B89CFF] hover:bg-[#B89CFF] hover:text-white text-[#B89CFF] py-2 px-4 rounded transition">Contact me</a>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
+  <section class="py-24 md:py-32 bg-gradient-to-b from-[#1a1a24] via-[#0c0c12] to-[#050508]" id="hero">
+    <div class="max-w-6xl mx-auto px-6 text-left">
+      <p class="text-[11px] font-mono uppercase tracking-[0.22em] text-[#8A8A99] mb-4" data-aos="fade-up">
+        PORTFOLIO / 2026
+      </p>
+      <h1 class="text-4xl sm:text-6xl md:text-7xl font-display font-extrabold text-white leading-[1.05] tracking-tight" data-aos="fade-up">
+        DESIGN THAT
+      </h1>
+      <h2 class="text-4xl sm:text-6xl md:text-7xl font-display font-extrabold text-[#B89CFF] leading-[1.05] tracking-tight mt-2" data-aos="fade-up" data-aos-delay="150">
+        ACTUALLY WORKS
+      </h2>
+      <p class="mt-6 text-base md:text-lg text-[#8A8A99] max-w-2xl leading-relaxed" data-aos="fade-up" data-aos-delay="300">
+        I’m Yehor Romanov, a designer and developer. I design interfaces and build them myself, from idea to live site.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4" data-aos="fade-up" data-aos-delay="450">
+        <a href="#projects" class="inline-block bg-[#B89CFF] hover:bg-[#9f7eff] text-[#050508] font-semibold text-sm px-6 py-3 rounded-lg transition">
+          View projects
+        </a>
+        <a href="#contact" class="inline-block bg-transparent border border-[#B89CFF]/50 hover:border-[#B89CFF] hover:bg-[#B89CFF]/10 text-[#B89CFF] font-semibold text-sm px-6 py-3 rounded-lg transition">
+          Contact me
+        </a>
+      </div>
+    </div>
   </section>
 
-  <!-- OUR STORY -->
-  <section class="py-20" id="story">
-    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
-      <div>
-        <span class="inline-block bg-[#B89CFF] text-xs uppercase tracking-widest text-gray-900 px-3 py-1 rounded mb-4" data-aos="fade-right">OUR STORY</span>
-        <h2 class="text-3xl font-display font-bold text-white mb-6" data-aos="fade-right">FROM DESIGN TO CODE, ONE PERSON</h2>
-        <p class="mb-4" data-aos="fade-right" data-aos-delay="100">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla accumsan, metus ultrices eleifend gravida.</p>
-        <p class="mb-4" data-aos="fade-right" data-aos-delay="200">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
-        <p data-aos="fade-right" data-aos-delay="300">Quisque velit nisi, pretium ut lacinia in, elementum id enim.</p>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-      <div class="flex justify-center" data-aos="zoom-in">
-        <div class="w-48 h-48 bg-[#B89CFF] rounded-full flex items-center justify-center filter blur-sm" style="background-color:#B89CFF;">
-          <span class="text-4xl font-display text-white">W</span>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
+  <!-- ABOUT -->
+  <section class="py-20 md:py-24" id="about">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="w-full rounded-full border border-white/10 bg-[#0D0D14] px-4 py-1.5 mb-8" data-aos="fade-right">
+        <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-[#B89CFF]">ABOUT ME</span>
+      </div>
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-display font-bold text-white leading-tight mb-6" data-aos="fade-right">
+            FROM DESIGN TO CODE, ONE PERSON
+          </h2>
+          <p class="mb-4 text-sm md:text-base leading-relaxed" data-aos="fade-right" data-aos-delay="100">
+            I’m Yehor, a designer and programmer. I work on both sides of a product: I shape how it looks and feels, then write the code that makes it real.
+          </p>
+          <p class="mb-8 text-sm md:text-base leading-relaxed" data-aos="fade-right" data-aos-delay="200">
+            No gaps between design and development, no details lost in handoff. I care about clean structure, strong visual identity and interfaces that feel simple to use.
+          </p>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10" data-aos="zoom-in" data-aos-delay="300">
+            <div>
+              <p class="text-2xl md:text-3xl font-display font-bold text-white">2</p>
+              <p class="text-xs text-[#8A8A99] mt-1">Disciplines: design &amp; code</p>
+            </div>
+            <div>
+              <p class="text-2xl md:text-3xl font-display font-bold text-white">1</p>
+              <p class="text-xs text-[#8A8A99] mt-1">Person for the full cycle</p>
+            </div>
+            <div>
+              <p class="text-2xl md:text-3xl font-display font-bold text-white">0</p>
+              <p class="text-xs text-[#8A8A99] mt-1">Handoff gaps</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center" data-aos="zoom-in">
+          <div class="w-full max-w-md aspect-[4/3] rounded-2xl border border-white/10 neon-card-glow flex items-center justify-center p-8">
+            <div class="w-36 h-36 rounded-full border-2 border-[#B89CFF] neon-ring flex items-center justify-center bg-[#050508]/60">
+              <span class="text-4xl font-display font-bold text-white tracking-wider">YR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <!-- VALUES -->
-  <section class="py-20" id="values">
-    <div class="max-w-6xl mx-auto px-4">
-      <h2 class="text-3xl font-display font-bold text-white text-center mb-12" data-aos="fade-up">What drives us</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <!-- Card 1 -->
-        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-6" data-aos="fade-up" data-aos-delay="0">
-          <p class="text-xs text-[#B89CFF] font-mono mb-2">01 //</p>
-          <h3 class="text-xl font-display uppercase text-white mb-2">Strategic Precision</h3>
-          <p class="text-sm text-[#8A8A99]">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-        <!-- Card 2 -->
-        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-6" data-aos="fade-up" data-aos-delay="100">
-          <p class="text-xs text-[#B89CFF] font-mono mb-2">02 //</p>
-          <h3 class="text-xl font-display uppercase text-white mb-2">Relentless Quality</h3>
-          <p class="text-sm text-[#8A8A99]">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-        <!-- Card 3 -->
-        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-6" data-aos="fade-up" data-aos-delay="200">
-          <p class="text-xs text-[#B89CFF] font-mono mb-2">03 //</p>
-          <h3 class="text-xl font-display uppercase text-white mb-2">True Partnership</h3>
-          <p class="text-sm text-[#8A8A99]">Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-        <!-- Card 4 -->
-        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-6" data-aos="fade-up" data-aos-delay="300">
-          <p class="text-xs text-[#B89CFF] font-mono mb-2">04 //</p>
-          <h3 class="text-xl font-display uppercase text-white mb-2">Innovation First</h3>
-          <p class="text-sm text-[#8A8A99]">Duis aute irure dolor in reprehenderit in voluptate velit.</p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-        <!-- Card 5 -->
-        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-6" data-aos="fade-up" data-aos-delay="400">
-          <p class="text-xs text-[#B89CFF] font-mono mb-2">05 //</p>
-          <h3 class="text-xl font-display uppercase text-white mb-2">Transparent Process</h3>
-          <p class="text-sm text-[#8A8A99]">Excepteur sint occaecat cupidatat non proident.</p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-        <!-- Card 6 -->
-        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-6" data-aos="fade-up" data-aos-delay="500">
-          <p class="text-xs text-[#B89CFF] font-mono mb-2">06 //</p>
-          <h3 class="text-xl font-display uppercase text-white mb-2">Results Obsessed</h3>
-          <p class="text-sm text-[#8A8A99]">Sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
+  <!-- HOW I WORK -->
+  <section class="py-20 md:py-24" id="work">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="w-full rounded-full border border-white/10 bg-[#0D0D14] px-4 py-1.5 mb-8" data-aos="fade-up">
+        <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-[#B89CFF]">PRINCIPLES</span>
+      </div>
+      <h2 class="text-3xl md:text-4xl font-display font-bold text-white uppercase mb-12" data-aos="fade-up">
+        HOW I WORK
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-[#0D0D14] border border-white/10 rounded-xl p-6 hover:border-[#B89CFF]/50 transition" data-aos="fade-up" data-aos-delay="0">
+          <p class="text-xs text-[#B89CFF] font-mono mb-3">01 //</p>
+          <h3 class="text-lg font-display uppercase text-white mb-2">PRECISION</h3>
+          <p class="text-sm text-[#8A8A99] leading-relaxed">Every spacing, color and font size is chosen on purpose.</p>
+        </div>
+        <div class="bg-[#0D0D14] border border-white/10 rounded-xl p-6 hover:border-[#B89CFF]/50 transition" data-aos="fade-up" data-aos-delay="100">
+          <p class="text-xs text-[#B89CFF] font-mono mb-3">02 //</p>
+          <h3 class="text-lg font-display uppercase text-white mb-2">QUALITY</h3>
+          <p class="text-sm text-[#8A8A99] leading-relaxed">Clean code and polished visuals, checked before delivery.</p>
+        </div>
+        <div class="bg-[#0D0D14] border border-white/10 rounded-xl p-6 hover:border-[#B89CFF]/50 transition" data-aos="fade-up" data-aos-delay="200">
+          <p class="text-xs text-[#B89CFF] font-mono mb-3">03 //</p>
+          <h3 class="text-lg font-display uppercase text-white mb-2">COMMUNICATION</h3>
+          <p class="text-sm text-[#8A8A99] leading-relaxed">Clear updates, so you always know where the project stands.</p>
+        </div>
+        <div class="bg-[#0D0D14] border border-white/10 rounded-xl p-6 hover:border-[#B89CFF]/50 transition" data-aos="fade-up" data-aos-delay="300">
+          <p class="text-xs text-[#B89CFF] font-mono mb-3">04 //</p>
+          <h3 class="text-lg font-display uppercase text-white mb-2">INNOVATION</h3>
+          <p class="text-sm text-[#8A8A99] leading-relaxed">I try new tools and ideas, and keep what works.</p>
+        </div>
+        <div class="bg-[#0D0D14] border border-white/10 rounded-xl p-6 hover:border-[#B89CFF]/50 transition" data-aos="fade-up" data-aos-delay="400">
+          <p class="text-xs text-[#B89CFF] font-mono mb-3">05 //</p>
+          <h3 class="text-lg font-display uppercase text-white mb-2">TRANSPARENCY</h3>
+          <p class="text-sm text-[#8A8A99] leading-relaxed">You see the process, not only the result.</p>
+        </div>
+        <div class="bg-[#0D0D14] border border-white/10 rounded-xl p-6 hover:border-[#B89CFF]/50 transition" data-aos="fade-up" data-aos-delay="500">
+          <p class="text-xs text-[#B89CFF] font-mono mb-3">06 //</p>
+          <h3 class="text-lg font-display uppercase text-white mb-2">RESULTS</h3>
+          <p class="text-sm text-[#8A8A99] leading-relaxed">A project is done when it solves its goal.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <!-- FOUNDER -->
-  <section class="py-20" id="founder">
-    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
-      <div data-aos="fade-right">
-        <img src="https://via.placeholder.com/400x500?text=Founder" alt="Founder" class="rounded-lg border border-[#B89CFF]" />
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-      <div data-aos="fade-left">
-        <span class="inline-block text-xs uppercase tracking-widest text-[#B89CFF] mb-2">// Founder & Creative Director</span>
-        <h2 class="text-3xl font-display font-bold text-white mb-4">BASHAR AL MOKDAD</h2>
-        <p class="mb-6">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.</p>
-        <div class="grid grid-cols-3 gap-4 text-center">
+  <!-- PROJECTS -->
+  <section class="py-20 md:py-24" id="projects">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="w-full rounded-full border border-white/10 bg-[#0D0D14] px-4 py-1.5 mb-8" data-aos="fade-up">
+        <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-[#B89CFF]">SELECTED WORK</span>
+      </div>
+      <h2 class="text-3xl md:text-4xl font-display font-bold text-white uppercase mb-12" data-aos="fade-up">
+        PROJECTS
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="bg-[#0D0D14] border border-white/10 rounded-xl p-6 hover:border-[#B89CFF]/70 hover:shadow-[0_0_30px_rgba(184,156,255,0.12)] transition flex flex-col justify-between" data-aos="zoom-in" data-aos-delay="0">
           <div>
-            <p class="text-2xl font-display text-white">320+</p>
-            <p class="text-xs text-[#8A8A99]">Projects</p>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
+            <p class="text-xs text-[#B89CFF] font-mono mb-3">CASE 01 //</p>
+            <h3 class="text-lg font-display uppercase text-white mb-2">STUDIO LANDING PAGE</h3>
+            <p class="text-sm text-[#8A8A99] leading-relaxed mb-6">Dark-mode landing page with custom typography, scroll animations, and responsive grid layout.</p>
+          </div>
+          <span class="text-xs font-mono uppercase tracking-wider text-[#B89CFF]">UI/UX · HTML · Tailwind</span>
+        </article>
+        <article class="bg-[#0D0D14] border border-white/10 rounded-xl p-6 hover:border-[#B89CFF]/70 hover:shadow-[0_0_30px_rgba(184,156,255,0.12)] transition flex flex-col justify-between" data-aos="zoom-in" data-aos-delay="100">
           <div>
-            <p class="text-2xl font-display text-white">10+</p>
-            <p class="text-xs text-[#8A8A99]">Awards</p>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
+            <p class="text-xs text-[#B89CFF] font-mono mb-3">CASE 02 //</p>
+            <h3 class="text-lg font-display uppercase text-white mb-2">PRODUCT INTERFACE</h3>
+            <p class="text-sm text-[#8A8A99] leading-relaxed mb-6">Clean SaaS interface designed in Figma and built with interactive front-end components.</p>
+          </div>
+          <span class="text-xs font-mono uppercase tracking-wider text-[#B89CFF]">Figma · CSS · JavaScript</span>
+        </article>
+        <article class="bg-[#0D0D14] border border-white/10 rounded-xl p-6 hover:border-[#B89CFF]/70 hover:shadow-[0_0_30px_rgba(184,156,255,0.12)] transition flex flex-col justify-between" data-aos="zoom-in" data-aos-delay="200">
           <div>
-            <p class="text-2xl font-display text-white">5+</p>
-            <p class="text-xs text-[#8A8A99]">Years</p>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
+            <p class="text-xs text-[#B89CFF] font-mono mb-3">CASE 03 //</p>
+            <h3 class="text-lg font-display uppercase text-white mb-2">3D BRAND SHOWCASE</h3>
+            <p class="text-sm text-[#8A8A99] leading-relaxed mb-6">Visual brand identity and custom 3D assets rendered in Blender for a modern product launch.</p>
+          </div>
+          <span class="text-xs font-mono uppercase tracking-wider text-[#B89CFF]">Branding · Blender · Web</span>
+        </article>
+      </div>
+    </div>
   </section>
 
-  <!-- MILESTONES (Vertical Timeline) -->
-  <section class="py-20" id="milestones">
-    <div class="max-w-4xl mx-auto px-4">
-      <h2 class="text-3xl font-display font-bold text-white text-center mb-12" data-aos="fade-up">Milestones</h2>
-      <div class="relative space-y-12">
-        <!-- Line -->
-        <div class="absolute left-1/2 top-0 w-0.5 h-full bg-[#8A8A99]/30 transform -translate-x-1/2"><div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-        <!-- Item 1 left -->
-        <div class="flex md:justify-end items-center w-full" data-aos="fade-right">
-          <div class="w-1/2 md:pr-8 text-right">
-            <p class="text-[#B89CFF] font-mono mb-1">2020</p>
-            <h3 class="text-xl font-display uppercase text-white mb-2">FOUNDATION</h3>
-            <p class="text-sm text-[#8A8A99]">Company founded in Dubai with a vision to reshape digital experiences.</p>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-          <div class="w-4 h-4 bg-[#B89CFF] rounded-full absolute left-1/2 transform -translate-x-1/2"><div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-        <!-- Item 2 right -->
-        <div class="flex md:justify-start items-center w-full" data-aos="fade-left" data-aos-delay="100">
-          <div class="w-4 h-4 bg-[#B89CFF] rounded-full absolute left-1/2 transform -translate-x-1/2"><div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-          <div class="w-1/2 md:pl-8 text-left">
-            <p class="text-[#B89CFF] font-mono mb-1">2021</p>
-            <h3 class="text-xl font-display uppercase text-white mb-2">FIRST CLIENT</h3>
-            <p class="text-sm text-[#8A8A99]">Delivered a flagship project for a leading e‑commerce brand.</p>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-        <!-- Item 3 left -->
-        <div class="flex md:justify-end items-center w-full" data-aos="fade-right" data-aos-delay="200">
-          <div class="w-1/2 md:pr-8 text-right">
-            <p class="text-[#B89CFF] font-mono mb-1">2022</p>
-            <h3 class="text-xl font-display uppercase text-white mb-2">GLOBAL EXPANSION</h3>
-            <p class="text-sm text-[#8A8A99]">Opened offices in London and New York.</p>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-          <div class="w-4 h-4 bg-[#B89CFF] rounded-full absolute left-1/2 transform -translate-x-1/2"><div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-        <!-- Add more items as needed -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-  </section>
-
-  <!-- PROJECTS (reuse card style) -->
-  <section class="py-20" id="projects">
-    <div class="max-w-6xl mx-auto px-4">
-      <h2 class="text-3xl font-display font-bold text-white text-center mb-12" data-aos="fade-up">Projects</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-6 hover:shadow-xl hover:border-[#B89CFF] transition" data-aos="zoom-in">
-          <h3 class="text-lg font-display text-white mb-2">Project Alpha</h3>
-          <p class="text-sm text-[#8A8A99] mb-4">Innovative platform for AI‑driven analytics.</p>
-          <a href="#" class="text-[#B89CFF] hover:underline">Read case study →</a>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-6 hover:shadow-xl hover:border-[#B89CFF] transition" data-aos="zoom-in" data-aos-delay="100">
-          <h3 class="text-lg font-display text-white mb-2">Project Beta</h3>
-          <p class="text-sm text-[#8A8A99] mb-4">E‑commerce solution with seamless checkout.</p>
-          <a href="#" class="text-[#B89CFF] hover:underline">Read case study →</a>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-6 hover:shadow-xl hover:border-[#B89CFF] transition" data-aos="zoom-in" data-aos-delay="200">
-          <h3 class="text-lg font-display text-white mb-2">Project Gamma</h3>
-          <p class="text-sm text-[#8A8A99] mb-4">Mobile app for on‑demand services.</p>
-          <a href="#" class="text-[#B89CFF] hover:underline">Read case study →</a>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-        <!-- Add more cards as needed -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-  </section>
-
-  <!-- SKILLS (grid similar to values) -->
-  <section class="py-20" id="skills">
-    <div class="max-w-5xl mx-auto px-4">
-      <h2 class="text-3xl font-display font-bold text-white text-center mb-12" data-aos="fade-up">Skills</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-4" data-aos="fade-up" data-aos-delay="0">
-          <p class="text-xs text-[#B89CFF] font-mono mb-1">01 //</p>
-          <h3 class="text-lg font-display uppercase text-white mb-1">React</h3>
-          <p class="text-sm text-[#8A8A99]">Component‑based UI library.</p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-4" data-aos="fade-up" data-aos-delay="100">
-          <p class="text-xs text-[#B89CFF] font-mono mb-1">02 //</p>
-          <h3 class="text-lg font-display uppercase text-white mb-1">Next.js</h3>
-          <p class="text-sm text-[#8A8A99]">React framework for SSR.</p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-        <div class="bg-[#0D0D14] border border-[#8A8A99]/30 rounded-xl p-4" data-aos="fade-up" data-aos-delay="200">
-          <p class="text-xs text-[#B89CFF] font-mono mb-1">03 //</p>
-          <h3 class="text-lg font-display uppercase text-white mb-1">Node.js</h3>
-          <p class="text-sm text-[#8A8A99]">Server‑side JavaScript runtime.</p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-        <!-- Add more skill cards as needed -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
+  <!-- SKILLS -->
+  <section class="py-20 md:py-24" id="skills">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="w-full rounded-full border border-white/10 bg-[#0D0D14] px-4 py-1.5 mb-8" data-aos="fade-up">
+        <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-[#B89CFF]">TOOLKIT</span>
+      </div>
+      <h2 class="text-3xl md:text-4xl font-display font-bold text-white uppercase mb-12" data-aos="fade-up">
+        SKILLS
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-[#0D0D14] border border-white/10 rounded-xl p-6 hover:border-[#B89CFF]/50 transition" data-aos="fade-up" data-aos-delay="0">
+          <p class="text-xs text-[#B89CFF] font-mono mb-3">01 //</p>
+          <h3 class="text-lg font-display uppercase text-white mb-2">DESIGN</h3>
+          <p class="text-sm text-[#8A8A99]">UI/UX, branding, Figma</p>
+        </div>
+        <div class="bg-[#0D0D14] border border-white/10 rounded-xl p-6 hover:border-[#B89CFF]/50 transition" data-aos="fade-up" data-aos-delay="100">
+          <p class="text-xs text-[#B89CFF] font-mono mb-3">02 //</p>
+          <h3 class="text-lg font-display uppercase text-white mb-2">DEVELOPMENT</h3>
+          <p class="text-sm text-[#8A8A99]">HTML, CSS, JavaScript</p>
+        </div>
+        <div class="bg-[#0D0D14] border border-white/10 rounded-xl p-6 hover:border-[#B89CFF]/50 transition" data-aos="fade-up" data-aos-delay="200">
+          <p class="text-xs text-[#B89CFF] font-mono mb-3">03 //</p>
+          <h3 class="text-lg font-display uppercase text-white mb-2">TOOLS</h3>
+          <p class="text-sm text-[#8A8A99]">Figma, Blender</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- CONTACT -->
-  <section class="py-20 bg-[#0D0D14]" id="contact">
-    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12">
+  <section class="py-20 md:py-24 bg-[#0D0D14] border-t border-white/5" id="contact">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-start">
       <div data-aos="fade-right">
-        <h2 class="text-3xl font-display font-bold text-white mb-4">Get in Touch</h2>
-        <p class="text-[#8A8A99] mb-6">We’d love to hear about your next project. Drop us a line and we’ll get back to you shortly.</p>
-        <p class="text-[#8A8A99]"><strong>Email:</strong> <a href="mailto:romanov.ip23@gmail.com" class="underline text-[#B89CFF] hover:text-white">romanov.ip23@gmail.com</a></p>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
+        <p class="text-[11px] font-mono uppercase tracking-[0.22em] text-[#B89CFF] mb-3">// CONTACT</p>
+        <h2 class="text-3xl md:text-4xl font-display font-bold text-white uppercase mb-4">
+          LET'S WORK TOGETHER
+        </h2>
+        <p class="text-[#8A8A99] mb-8 leading-relaxed">
+          I’d love to discuss your next project. Reach out via the form or my contacts below.
+        </p>
+        <div class="space-y-3 text-sm">
+          <p>
+            <span class="text-white font-medium">Email:</span>
+            <a href="mailto:romanov.ip23@gmail.com" class="ml-2 text-[#B89CFF] hover:text-white underline underline-offset-4 transition">
+              romanov.ip23@gmail.com
+            </a>
+          </p>
+          <p>
+            <span class="text-white font-medium">Telegram:</span>
+            <a href="https://t.me/anestheziia0" target="_blank" rel="noopener noreferrer" class="ml-2 text-[#B89CFF] hover:text-white underline underline-offset-4 transition">
+              @anestheziia0
+            </a>
+          </p>
+        </div>
+      </div>
+
       <form class="space-y-4" action="https://formspree.io/f/your-form-id" method="POST" data-aos="fade-left">
-        <input type="text" name="name" placeholder="Your Name" required class="w-full px-4 py-2 bg-[#050508] border border-[#8A8A99]/30 rounded text-[#8A8A99] focus:outline-none focus:border-[#B89CFF]" />
-        <input type="email" name="email" placeholder="Your Email" required class="w-full px-4 py-2 bg-[#050508] border border-[#8A8A99]/30 rounded text-[#8A8A99] focus:outline-none focus:border-[#B89CFF]" />
-        <textarea name="message" placeholder="Your Message" rows="4" required class="w-full px-4 py-2 bg-[#050508] border border-[#8A8A99]/30 rounded text-[#8A8A99] focus:outline-none focus:border-[#B89CFF]"></textarea>
-        <button type="submit" class="w-full bg-[#B89CFF] hover:bg-[#9a7bff] text-white py-2 rounded transition">Send Message</button>
+        <input type="text" name="name" placeholder="Name" required class="w-full px-4 py-3 bg-[#050508] border border-white/10 rounded-lg text-white placeholder-[#8A8A99] focus:outline-none focus:border-[#B89CFF] transition" />
+        <input type="email" name="email" placeholder="Email" required class="w-full px-4 py-3 bg-[#050508] border border-white/10 rounded-lg text-white placeholder-[#8A8A99] focus:outline-none focus:border-[#B89CFF] transition" />
+        <textarea name="message" placeholder="Message" rows="4" required class="w-full px-4 py-3 bg-[#050508] border border-white/10 rounded-lg text-white placeholder-[#8A8A99] focus:outline-none focus:border-[#B89CFF] transition"></textarea>
+        <button type="submit" class="w-full bg-[#B89CFF] hover:bg-[#9f7eff] text-[#050508] font-semibold py-3 rounded-lg transition">
+          Send message
+        </button>
       </form>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
+    </div>
   </section>
 
   <!-- FOOTER -->
-  <footer class="bg-[#050508] py-6 text-center text-sm text-[#8A8A99]">
-    <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
-      <div class="text-white mb-4 md:mb-0">WEB TACTICS<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-      <div class="space-x-4">
-        <a href="#" class="hover:text-[#B89CFF]">Twitter</a>
-        <a href="#" class="hover:text-[#B89CFF]">LinkedIn</a>
-        <a href="#" class="hover:text-[#B89CFF]">Instagram</a>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-      <div>© 2026 Yehor Romanov. All rights reserved.<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" data-aos="fade-right" data-aos-delay="400">
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">2</p>
-    <p class="text-sm text-[#8A8A99]">Disciplines:<br>design and code</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">1</p>
-    <p class="text-sm text-[#8A8A99]">Person for the full cycle</p>
-  </div>
-  <div class="text-center">
-    <p class="text-xl font-display text-[#B89CFF]">0</p>
-    <p class="text-sm text-[#8A8A99]">Handoff gaps</p>
-  </div>
-</div>
-</div>
+  <footer class="bg-[#050508] border-t border-white/5 py-8 text-xs text-[#8A8A99]">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="font-display font-bold text-white tracking-wider uppercase">YEHOR ROMANOV</div>
+      <div class="flex items-center gap-6">
+        <a href="https://t.me/anestheziia0" target="_blank" rel="noopener noreferrer" class="hover:text-[#B89CFF] transition">Telegram</a>
+        <a href="mailto:romanov.ip23@gmail.com" class="hover:text-[#B89CFF] transition">Email</a>
+      </div>
+      <div>© 2026 Yehor Romanov. All rights reserved.</div>
+    </div>
   </footer>
 
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
